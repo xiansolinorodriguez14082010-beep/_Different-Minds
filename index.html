@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mentes diferentes — a friendly, evidence-informed guide to neurodiversity and different ways of thinking.">
+<title>Mentes diferentes — Understanding Different Minds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#home"><span class="brand-mark">m</span><span>Mentes diferentes</span></a>
+  <nav id="nav">
+    <a href="#learn" data-i18n="navLearn">Learn</a><a href="#tests" data-i18n="navTests">Self-exploration</a>
+    <a href="#everyday" data-i18n="navEveryday">Everyday life</a><a href="#resources" data-i18n="navResources">Resources</a>
+  </nav>
+  <div class="header-actions"><button class="lang" id="langBtn" type="button">EN / ES</button><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
+</header>
+<main id="home">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow" data-i18n="eyebrow">A place to feel understood — and understand others</p>
+    <h1 data-i18n="heroTitle">Different minds.<br><em>And many ways to experience the world.</em></h1>
+    <p class="lead" data-i18n="heroText">Curious about how your mind works? Or trying to understand someone else's? Start here. Explore different ways of thinking, find words for experiences that can be hard to explain, and remember: you don't have to figure everything out at once.</p>
+    <div class="hero-actions"><a class="button primary" href="#learn" data-i18n="exploreBtn">Explore the topics</a><a class="button secondary" href="#tests" data-i18n="testsBtn">Try self-exploration</a></div>
+    <p class="micro" data-i18n="heroNote">A welcoming place to learn and feel less alone. Not a substitute for professional advice.</p>
+  </div>
+  <div class="art" aria-hidden="true"><div class="orb"></div><div class="blob b1"></div><div class="blob b2"></div><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="art-label label1">curiosity</div><div class="art-label label2">your pace</div><div class="art-core"><span>∞</span><small>many ways<br>to be human</small></div></div>
+</section>
+<section class="intro-strip"><p data-i18n="strip">There isn't just one right way to think, learn, communicate or experience the world. Different doesn't mean wrong.</p></section>
+
+<section class="section" id="learn">
+ <div class="section-head"><div><p class="eyebrow" data-i18n="learnEyebrow">Learn and explore</p><h2 data-i18n="learnTitle">Different ways of thinking</h2></div><p data-i18n="learnText">Think of these as starting points, not boxes to fit into. Everyone is different, and no list can tell someone's whole story.</p></div>
+ <div class="topic-grid">
+  <article class="topic-card sage"><div class="topic-icon">✳</div><p class="tag">01 / DIFFERENT MINDS</p><h3>ADHD</h3><p data-i18n="adhdShort">A different relationship with attention, energy, motivation and getting things done.</p><button class="text-link" data-open="adhd" data-i18n="readMore">Explore ADHD →</button></article>
+  <article class="topic-card blue"><div class="topic-icon">◌</div><p class="tag">02 / DIFFERENT MINDS</p><h3>Autism</h3><p data-i18n="autismShort">Different ways of communicating, sensing the world, enjoying interests and finding comfort in routines.</p><button class="text-link" data-open="autism" data-i18n="readMore">Explore autism →</button></article>
+  <article class="topic-card peach"><div class="topic-icon">✺</div><p class="tag">03 / LEARNING PROFILE</p><h3 data-i18n="giftedTitle">Giftedness</h3><p data-i18n="giftedShort">Having advanced abilities can bring its own mix of experiences — at school, with emotions and with other people.</p><button class="text-link" data-open="gifted" data-i18n="readMore">Explore giftedness →</button></article>
+  <article class="topic-card cream"><div class="topic-icon">∞</div><p class="tag">04 / A COMMUNITY WORD</p><h3>AuDHD</h3><p data-i18n="audhdShort">A word some people use when they are both autistic and have ADHD.</p><button class="text-link" data-open="audhd" data-i18n="readMore">Explore AuDHD →</button></article>
+ </div>
+</section>
+
+<section class="section tests-section" id="tests">
+ <div class="section-head"><div><p class="eyebrow" data-i18n="testsEyebrow">Pause and reflect</p><h2 data-i18n="testsTitle">Self-exploration</h2></div><p data-i18n="testsIntro">These little reflection exercises are a chance to pause and notice patterns in your everyday life. They're not clinical tests, they haven't been validated, and they can't tell you whether you have a condition.</p></div>
+ <div class="test-layout">
+  <div class="test-card">
+   <div class="test-top"><span class="test-kicker" data-i18n="testOne">REFLECTION 01</span><span class="time" data-i18n="fewMins">2–3 minutes</span></div>
+   <h3 data-i18n="testTitle">Attention & organisation</h3>
+   <p data-i18n="testDesc">Think about how often these things happen to you. Be honest with yourself — there are no right or wrong answers, and you don't need to impress anyone.</p>
+   <div id="quiz" class="quiz">
+    <div class="question"><label for="q1" data-i18n="q1">I find it difficult to begin a task, even when I want to do it.</label><select id="q1"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
+    <div class="question"><label for="q2" data-i18n="q2">I lose track of time or underestimate how long things take.</label><select id="q2"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
+    <div class="question"><label for="q3" data-i18n="q3">I get distracted or find it hard to keep my attention on a task.</label><select id="q3"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
+    <div class="question"><label for="q4" data-i18n="q4">I have trouble organising steps, belongings or priorities.</label><select id="q4"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
+    <div class="question"><label for="q5" data-i18n="q5">I can become deeply absorbed in something interesting and lose awareness of other tasks.</label><select id="q5"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
+    <button class="button primary" id="resultBtn" data-i18n="seeReflection">See my reflection</button>
+    <div id="result" class="result" aria-live="polite"></div>
+   </div>
+  </div>
+  <aside class="notice"><div class="notice-icon">i</div><h3 data-i18n="important">Important to know</h3><p data-i18n="testWarning">This is an original educational reflection exercise, not a medical test. Similar experiences can be influenced by sleep, stress, anxiety, health, environment or learning needs. A diagnosis requires a qualified professional and a broader assessment.</p><p data-i18n="privacyNote">Your answers stay in this browser session. This page does not send or save them.</p></aside>
+ </div>
+</section>
+
+<section class="section everyday-section" id="everyday">
+ <div class="section-head"><div><p class="eyebrow" data-i18n="everydayEyebrow">Real life, simple explanations</p><h2 data-i18n="everydayTitle">Understanding everyday experiences</h2></div><p data-i18n="everydayIntro">What we see on the outside doesn't always tell us what's going on inside. Before making assumptions, it helps to stay curious and ask what might be making things easier or harder.</p></div>
+ <div class="everyday-grid">
+  <article><span>01</span><h3 data-i18n="day1Title">“I know what to do, but I can't start.”</h3><p data-i18n="day1Text">You might know exactly what you need to do and genuinely want to do it, but still feel stuck at the starting line. Getting going can involve planning, choosing where to begin and shifting your attention. It isn't automatically laziness or a lack of care.</p></article>
+  <article><span>02</span><h3 data-i18n="day2Title">“Busy places drain me.”</h3><p data-i18n="day2Text">A busy place can mean lots to take in at once: voices, lights, movement, smells and conversations. For some people it all adds up quickly, and they may need quiet time afterwards. That's a real need, not being difficult.</p></article>
+  <article><span>03</span><h3 data-i18n="day3Title">“I need time to process a conversation.”</h3><p data-i18n="day3Text">Sometimes you need a moment to work out what someone meant, how they said it or what is happening around the conversation. Taking that moment doesn't mean you don't care or aren't listening.</p></article>
+  <article><span>04</span><h3 data-i18n="day4Title">“I get completely absorbed in my interests.”</h3><p data-i18n="day4Text">Getting completely absorbed in something you love can feel great. But it can also mean losing track of time or finding it hard to switch to something else, even when you need to.</p></article>
+ </div>
+</section>
+
+<section class="section resources-section" id="resources">
+ <div class="section-head"><div><p class="eyebrow" data-i18n="resourcesEyebrow">Go a little deeper</p><h2 data-i18n="resourcesTitle">Reliable starting points</h2></div><p data-i18n="resourcesIntro">These organisations are good places to keep learning. No website can speak for everyone, but reliable information can help us ask better questions and avoid stereotypes.</p></div>
+ <div class="resource-list">
+  <a href="https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders" target="_blank" rel="noopener"><span><b>World Health Organization</b><small>Autism overview and public-health information</small></span><strong>↗</strong></a>
+  <a href="https://www.cdc.gov/adhd/" target="_blank" rel="noopener"><span><b>Centers for Disease Control and Prevention</b><small>ADHD information, signs and support</small></span><strong>↗</strong></a>
+  <a href="https://www.nhs.uk/conditions/attention-deficit-hyperactivity-disorder-adhd/" target="_blank" rel="noopener"><span><b>UK National Health Service</b><small>ADHD overview and assessment information</small></span><strong>↗</strong></a>
+  <a href="https://www.autism.org.uk/" target="_blank" rel="noopener"><span><b>National Autistic Society</b><small>Autism information and practical guidance</small></span><strong>↗</strong></a>
+ </div>
+</section>
+
+<section class="about" id="about"><p class="eyebrow" data-i18n="aboutEyebrow">Our purpose</p><h2 data-i18n="aboutTitle">Understand yourself. Feel supported. Understand others.</h2><p data-i18n="aboutText">Mentes diferentes is here to make it a little easier to understand ourselves and one another. We believe different minds deserve patience, respect and curiosity — never quick labels or judgement.</p></section>
+</main>
+<footer><span>© 2026 Mentes diferentes</span><span data-i18n="footerNote">Educational information only. Not a diagnosis or a substitute for professional care.</span></footer>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><p class="eyebrow" id="modalTag">LEARN</p><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
+</body></html>
