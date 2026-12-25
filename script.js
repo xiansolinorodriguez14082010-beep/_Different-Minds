@@ -27,4 +27,124 @@ function renderTopic(){if(!activeTopic)return;const item=(lang==="es"?contentEs:
 document.querySelectorAll("[data-open]").forEach(btn=>btn.addEventListener("click",()=>{activeTopic=btn.dataset.open;renderTopic();modal.classList.add("open");modal.setAttribute("aria-hidden","false")}));
 function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");activeTopic=null}document.getElementById("modalClose").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
-document.getElementById("resultBtn").addEventListener("click",()=>{const vals=[1,2,3,4,5].map(i=>document.getElementById("q"+i).value);const box=document.getElementById("result");if(vals.some(v=>v==="")){box.style.display="block";box.textContent="Just a moment — choose an answer for each question and then you can see your reflection.";return;}const total=vals.reduce((s,v)=>s+Number(v),0);let msg;if(total<=4)msg="From your answers, these experiences may not come up very often in the situations covered here. That is just a snapshot, though — it does not prove or rule anything out.";else if(total<=9)msg="From your answers, some of these experiences seem to show up from time to time. You might find it useful to notice when they happen and what makes those moments easier or harder.";else msg="From your answers, quite a few of these experiences seem familiar. If they make everyday life harder or leave you feeling overwhelmed, you deserve support. You could talk it through with a trusted person or a qualified professional.";box.style.display="block";box.textContent=msg+" Remember, this is not a score, a screening result or a diagnosis. It is simply a moment to reflect. Context matters, and this exercise has not been clinically validated.";box.scrollIntoView({behavior:"smooth",block:"nearest"});});
+
+
+// Additional bilingual copy for the expanded reflection and Community section.
+Object.assign(translations.es, {
+ navCommunity:"Comunidad",
+ testsIntro:"Explora varias áreas de tu experiencia cotidiana. Tus respuestas pueden señalar temas que quizá quieras conocer mejor, pero este ejercicio no es una herramienta diagnóstica ni de cribado.",
+ testTitle:"Patrones y experiencias",
+ testDesc:"Piensa en tus experiencias a lo largo del tiempo y en distintos entornos. Elige con qué frecuencia cada frase te representa. No hay respuestas correctas o incorrectas.",
+ adhdQuestions:"Atención, actividad y organización",
+ autismQuestions:"Comunicación, experiencias sensoriales y rutinas",
+ learningQuestions:"Aprendizaje, curiosidad y resolución de problemas",
+ q1:"Me cuesta empezar tareas, incluso cuando quiero hacerlas.",
+ q2:"A menudo pierdo la noción del tiempo o calculo mal cuánto tardaré.",
+ q3:"Me distraigo con facilidad o me cuesta mantener la atención en tareas que no me interesan mucho.",
+ q4:"Actúo o hablo deprisa y a veces respondo antes de haber podido pensarlo.",
+ q5:"Me cuesta organizar pasos, pertenencias o prioridades.",
+ q6:"A veces me cuesta entender qué quiere decir alguien cuando insinúa algo en vez de decirlo directamente.",
+ q7:"Tengo que pensar conscientemente en algunas normas o expectativas sociales que a otras personas les salen de forma automática.",
+ q8:"Ciertos sonidos, luces, texturas, olores o ambientes concurridos me afectan mucho.",
+ q9:"Los cambios inesperados o la incertidumbre pueden resultarme especialmente difíciles.",
+ q10:"Puedo concentrarme muchísimo en intereses concretos y disfruto explorándolos con mucho detalle.",
+ q11:"A menudo quiero entender cómo o por qué funciona algo, no limitarme a aprender la respuesta.",
+ q12:"A veces aprendo o comprendo ciertos temas rápidamente, sobre todo cuando me interesan.",
+ q13:"Disfruto explorando preguntas complejas o relacionando ideas diferentes.",
+ q14:"Mis habilidades o mi ritmo de aprendizaje pueden ser desiguales: algunas cosas me resultan fáciles y otras mucho más difíciles.",
+ communityEyebrow:"Encuentra personas que comprendan",
+ communityTitle:"Community",
+ communityIntro:"Un futuro espacio para compartir experiencias, aprender y conectar sin presión por encajar en una etiqueta.",
+ communityComing:"ESPACIO COMUNITARIO · EN DESARROLLO",
+ communityBannerTitle:"Experiencias diferentes. Un lugar al que pertenecer.",
+ communityBannerText:"Las salas muestran cómo estamos planteando Community. Las conversaciones grupales aún no están abiertas: primero estamos preparando bien la privacidad, la protección y la moderación.",
+ roomGeneral:"General",
+ roomGeneralText:"Conoce a la comunidad y habla sobre el día a día.",
+ roomAdhdText:"Comparte experiencias sobre atención, energía y organización.",
+ roomAutism:"Autismo",
+ roomAutismText:"Habla sobre experiencias sensoriales, comunicación, rutinas e intereses.",
+ roomAudhdText:"Explora experiencias que pueden coincidir entre autismo y TDAH.",
+ roomGifted:"Altas capacidades",
+ roomGiftedText:"Comparte experiencias de aprendizaje, intereses y retos educativos.",
+ roomSupport:"Experiencias y apoyo",
+ roomSupportText:"Escucha, comparte lo que te ha ayudado y apoya a otras personas con respeto.",
+ roomPlanned:"Sala prevista",
+ communitySafetyTitle:"La seguridad es lo primero",
+ communitySafetyText:"Antes de abrir las conversaciones, Community necesita normas claras, moderación activa, herramientas para denunciar y bloquear, protección de la privacidad y medidas especiales para menores. Los resultados del test nunca se utilizarán para asignar o restringir el acceso a una sala.",
+ answerPlaceholder:"Elige una respuesta",
+ rarely:"Rara vez",
+ sometimes:"A veces",
+ often:"A menudo",
+ veryOften:"Muy a menudo",
+ missingAnswers:"Contesta todas las preguntas para ver tu orientación.",
+ resultHeading:"Lo que reflejan tus respuestas",
+ resultCaution:"Esta orientación no identifica ni descarta diagnósticos. Las experiencias pueden solaparse y también tener otras explicaciones. No se ha validado clínicamente.",
+ adhdPatternTitle:"Experiencias que pueden coincidir con descripciones del TDAH",
+ autismPatternTitle:"Experiencias que pueden coincidir con descripciones del autismo",
+ overlapTitle:"Hay experiencias en más de un área",
+ learningTitle:"Tu perfil de aprendizaje y curiosidad",
+ exploreAdhd:"Puedes explorar nuestra información sobre TDAH y observar en qué situaciones aparecen estas experiencias.",
+ exploreAutism:"Puedes explorar nuestra información sobre autismo y observar qué apoyos o ajustes te resultan útiles.",
+ exploreBoth:"Como aparecen experiencias en ambas áreas, quizá te interese aprender sobre TDAH, autismo y el término comunitario AuDHD. Esto no significa que tengas AuDHD.",
+ exploreLearning:"Tus respuestas hablan de curiosidad, profundidad o ritmos de aprendizaje. Este ejercicio no puede determinar altas capacidades.",
+ lowPattern:"En este ejercicio no aparece un patrón frecuente claro en esta área. Eso no descarta nada: hay experiencias que estas preguntas no cubren.",
+ notDiagnosis:"Si estas experiencias te preocupan o afectan a tu vida, puedes comentarlas con un profesional cualificado o con una persona adulta de confianza.",
+ noLabels:"No hemos asignado una etiqueta ni calculado una probabilidad. Hemos agrupado respuestas para sugerir temas que quizá quieras explorar."
+});
+
+const answerLabels = {
+ en:["Choose an answer","Rarely","Sometimes","Often","Very often"],
+ es:["Elige una respuesta","Rara vez","A veces","A menudo","Muy a menudo"]
+};
+function updateAnswerLanguage(){
+ document.querySelectorAll(".reflection-answer").forEach(select=>{
+  const selected=select.value;
+  select.innerHTML=answerLabels[lang].map((label,i)=>`<option value="${i===0?"":i-1}">${label}</option>`).join("");
+  select.value=selected;
+ });
+}
+updateAnswerLanguage();
+const originalSetLang = setLang;
+setLang = function(next){
+ originalSetLang(next);
+ updateAnswerLanguage();
+};
+
+document.getElementById("resultBtn").addEventListener("click",()=>{
+ const values=Array.from(document.querySelectorAll(".reflection-answer")).map(el=>el.value);
+ const box=document.getElementById("result");
+ const t=(key,en)=>lang==="es"?(translations.es[key]||en):en;
+ if(values.some(v=>v==="")){
+  box.style.display="block";
+  box.innerHTML=`<strong>${t("missingAnswers","Please answer every question to see your reflection.")}</strong>`;
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  return;
+ }
+ const nums=values.map(Number);
+ const adhd=nums.slice(0,5);
+ const autism=nums.slice(5,10);
+ const learning=nums.slice(10,14);
+ const frequent=arr=>arr.filter(v=>v>=2).length;
+ const adhdCount=frequent(adhd), autismCount=frequent(autism);
+ const learningCount=frequent(learning);
+ const adhdPattern=adhdCount>=3;
+ const autismPattern=autismCount>=3;
+ let sections=[];
+ if(adhdPattern){
+  sections.push(`<section class="result-part"><h4>${t("adhdPatternTitle","Experiences that may overlap with descriptions of ADHD")}</h4><p>${t("exploreAdhd","You may want to explore our ADHD information and notice when these experiences happen.")}</p></section>`);
+ } else {
+  sections.push(`<section class="result-part"><p>${t("lowPattern","This exercise does not show a clear frequent pattern in this area. That does not rule anything out: these questions do not cover every experience.")}</p></section>`);
+ }
+ if(autismPattern){
+  sections.push(`<section class="result-part"><h4>${t("autismPatternTitle","Experiences that may overlap with descriptions of autism")}</h4><p>${t("exploreAutism","You may want to explore our autism information and notice what supports or adjustments help you.")}</p></section>`);
+ } else {
+  sections.push(`<section class="result-part"><p>${t("lowPattern","This exercise does not show a clear frequent pattern in this area. That does not rule anything out: these questions do not cover every experience.")}</p></section>`);
+ }
+ if(adhdPattern && autismPattern){
+  sections.push(`<section class="result-part result-highlight"><h4>${t("overlapTitle","Experiences appear in more than one area")}</h4><p>${t("exploreBoth","Because experiences appear in both areas, you may want to learn about ADHD, autism and the community term AuDHD. This does not mean you have AuDHD.")}</p></section>`);
+ }
+ sections.push(`<section class="result-part"><h4>${t("learningTitle","Your learning and curiosity profile")}</h4><p>${t("exploreLearning","Your answers mention curiosity, depth or learning pace. This exercise cannot determine giftedness.")}</p></section>`);
+ box.innerHTML=`<h3>${t("resultHeading","What your answers may reflect")}</h3>${sections.join("")}<p class="result-disclaimer">${t("resultCaution","This reflection does not identify or rule out diagnoses. Experiences can overlap and may have other explanations. It has not been clinically validated.")}</p><p>${t("notDiagnosis","If these experiences concern you or affect daily life, you can discuss them with a qualified professional or a trusted adult.")}</p><p class="result-disclaimer">${t("noLabels","We have not assigned a label or calculated a probability. We grouped answers to suggest topics you may want to explore.")}</p>`;
+ box.style.display="block";
+ box.scrollIntoView({behavior:"smooth",block:"nearest"});
+});

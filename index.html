@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mentes diferentes — a friendly, evidence-informed guide to neurodiversity and different ways of thinking.">
-<title>Mentes diferentes — Understanding Different Minds</title>
+<meta name="description" content="Different Minds — a welcoming educational space about neurodiversity, self-exploration and community.">
+<title>Different Minds — Understand. Connect. Belong.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,10 +13,10 @@
 </head>
 <body>
 <header class="header">
-  <a class="brand" href="#home"><span class="brand-mark">m</span><span>Mentes diferentes</span></a>
+  <a class="brand" href="#home"><span class="brand-mark">m</span><span>Different Minds</span></a>
   <nav id="nav">
     <a href="#learn" data-i18n="navLearn">Learn</a><a href="#tests" data-i18n="navTests">Self-exploration</a>
-    <a href="#everyday" data-i18n="navEveryday">Everyday life</a><a href="#resources" data-i18n="navResources">Resources</a>
+    <a href="#everyday" data-i18n="navEveryday">Everyday life</a><a href="#community" data-i18n="navCommunity">Community</a><a href="#resources" data-i18n="navResources">Resources</a>
   </nav>
   <div class="header-actions"><button class="lang" id="langBtn" type="button">EN / ES</button><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
 </header>
@@ -44,23 +44,35 @@
 </section>
 
 <section class="section tests-section" id="tests">
- <div class="section-head"><div><p class="eyebrow" data-i18n="testsEyebrow">Pause and reflect</p><h2 data-i18n="testsTitle">Self-exploration</h2></div><p data-i18n="testsIntro">These little reflection exercises are a chance to pause and notice patterns in your everyday life. They're not clinical tests, they haven't been validated, and they can't tell you whether you have a condition.</p></div>
+ <div class="section-head"><div><p class="eyebrow" data-i18n="testsEyebrow">Pause and reflect</p><h2 data-i18n="testsTitle">Self-exploration</h2></div><p data-i18n="testsIntro">Explore several areas of everyday experience. Your answers can highlight themes worth learning about, but this exercise is not a diagnostic or screening tool.</p></div>
  <div class="test-layout">
   <div class="test-card">
-   <div class="test-top"><span class="test-kicker" data-i18n="testOne">REFLECTION 01</span><span class="time" data-i18n="fewMins">2–3 minutes</span></div>
-   <h3 data-i18n="testTitle">Attention & organisation</h3>
-   <p data-i18n="testDesc">Think about how often these things happen to you. Be honest with yourself — there are no right or wrong answers, and you don't need to impress anyone.</p>
-   <div id="quiz" class="quiz">
-    <div class="question"><label for="q1" data-i18n="q1">I find it difficult to begin a task, even when I want to do it.</label><select id="q1"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
-    <div class="question"><label for="q2" data-i18n="q2">I lose track of time or underestimate how long things take.</label><select id="q2"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
-    <div class="question"><label for="q3" data-i18n="q3">I get distracted or find it hard to keep my attention on a task.</label><select id="q3"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
-    <div class="question"><label for="q4" data-i18n="q4">I have trouble organising steps, belongings or priorities.</label><select id="q4"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
-    <div class="question"><label for="q5" data-i18n="q5">I can become deeply absorbed in something interesting and lose awareness of other tasks.</label><select id="q5"><option value="">Choose what feels closest</option><option value="0">Not often</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">A lot</option></select></div>
+   <div class="test-top"><span class="test-kicker" data-i18n="testOne">REFLECTION 01</span><span class="time" data-i18n="fewMins">5–7 minutes</span></div>
+   <h3 data-i18n="testTitle">Patterns & experiences</h3>
+   <p data-i18n="testDesc">Think about your experiences over time and in different settings. Choose how often each statement feels true for you. There are no right or wrong answers.</p>
+   <div class="quiz">
+    <h4 class="question-group-title" data-i18n="adhdQuestions">Attention, activity & organisation</h4>
+    <div class="question"><label for="q1" data-i18n="q1">I find it hard to start tasks, even when I want to do them.</label><select id="q1" class="reflection-answer" aria-label="I find it hard to start tasks, even when I want to do them."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q2" data-i18n="q2">I often lose track of time or underestimate how long things will take.</label><select id="q2" class="reflection-answer" aria-label="I often lose track of time or underestimate how long things will take."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q3" data-i18n="q3">I get distracted easily or struggle to keep my attention on tasks that are not very interesting to me.</label><select id="q3" class="reflection-answer" aria-label="I get distracted easily or struggle to keep my attention on tasks that are not very interesting to me."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q4" data-i18n="q4">I act or speak quickly and sometimes respond before I have had time to think.</label><select id="q4" class="reflection-answer" aria-label="I act or speak quickly and sometimes respond before I have had time to think."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q5" data-i18n="q5">I find it difficult to organise steps, belongings or priorities.</label><select id="q5" class="reflection-answer" aria-label="I find it difficult to organise steps, belongings or priorities."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <h4 class="question-group-title" data-i18n="autismQuestions">Communication, sensory experiences & routines</h4>
+    <div class="question"><label for="q6" data-i18n="q6">I sometimes find it difficult to work out what someone means when they hint at something rather than saying it directly.</label><select id="q6" class="reflection-answer" aria-label="I sometimes find it difficult to work out what someone means when they hint at something rather than saying it directly."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q7" data-i18n="q7">I have to consciously work out some social rules or expectations that seem automatic to other people.</label><select id="q7" class="reflection-answer" aria-label="I have to consciously work out some social rules or expectations that seem automatic to other people."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q8" data-i18n="q8">Certain sounds, lights, textures, smells or busy environments affect me strongly.</label><select id="q8" class="reflection-answer" aria-label="Certain sounds, lights, textures, smells or busy environments affect me strongly."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q9" data-i18n="q9">Unexpected changes or uncertainty can be particularly difficult for me.</label><select id="q9" class="reflection-answer" aria-label="Unexpected changes or uncertainty can be particularly difficult for me."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q10" data-i18n="q10">I can become deeply absorbed in particular interests and enjoy exploring them in great detail.</label><select id="q10" class="reflection-answer" aria-label="I can become deeply absorbed in particular interests and enjoy exploring them in great detail."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <h4 class="question-group-title" data-i18n="learningQuestions">Learning, curiosity & problem-solving</h4>
+    <div class="question"><label for="q11" data-i18n="q11">I often want to understand how or why something works, not just learn the answer.</label><select id="q11" class="reflection-answer" aria-label="I often want to understand how or why something works, not just learn the answer."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q12" data-i18n="q12">I sometimes learn or understand certain topics quickly, especially when they interest me.</label><select id="q12" class="reflection-answer" aria-label="I sometimes learn or understand certain topics quickly, especially when they interest me."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q13" data-i18n="q13">I enjoy exploring complex questions or making connections between different ideas.</label><select id="q13" class="reflection-answer" aria-label="I enjoy exploring complex questions or making connections between different ideas."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
+    <div class="question"><label for="q14" data-i18n="q14">My abilities or learning pace can feel very uneven: some things come easily, while others are much harder.</label><select id="q14" class="reflection-answer" aria-label="My abilities or learning pace can feel very uneven: some things come easily, while others are much harder."><option value="">Choose an answer</option><option value="0">Rarely</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Very often</option></select></div>
     <button class="button primary" id="resultBtn" data-i18n="seeReflection">See my reflection</button>
     <div id="result" class="result" aria-live="polite"></div>
    </div>
   </div>
-  <aside class="notice"><div class="notice-icon">i</div><h3 data-i18n="important">Important to know</h3><p data-i18n="testWarning">This is an original educational reflection exercise, not a medical test. Similar experiences can be influenced by sleep, stress, anxiety, health, environment or learning needs. A diagnosis requires a qualified professional and a broader assessment.</p><p data-i18n="privacyNote">Your answers stay in this browser session. This page does not send or save them.</p></aside>
+  <aside class="notice"><div class="notice-icon">i</div><h3 data-i18n="important">Important to know</h3><p data-i18n="testWarning">This is an original educational reflection exercise, not a validated screening tool. Similar experiences can have many explanations, including sleep, stress, anxiety, health, environment and learning needs. Only a qualified professional can assess whether diagnostic criteria are met.</p><p data-i18n="privacyNote">Your answers stay in this browser session. This page does not send or save them.</p></aside>
  </div>
 </section>
 
@@ -72,6 +84,24 @@
   <article><span>03</span><h3 data-i18n="day3Title">“I need time to process a conversation.”</h3><p data-i18n="day3Text">Sometimes you need a moment to work out what someone meant, how they said it or what is happening around the conversation. Taking that moment doesn't mean you don't care or aren't listening.</p></article>
   <article><span>04</span><h3 data-i18n="day4Title">“I get completely absorbed in my interests.”</h3><p data-i18n="day4Text">Getting completely absorbed in something you love can feel great. But it can also mean losing track of time or finding it hard to switch to something else, even when you need to.</p></article>
  </div>
+</section>
+
+
+<section class="section community-section" id="community">
+ <div class="section-head"><div><p class="eyebrow" data-i18n="communityEyebrow">Find people who understand</p><h2 data-i18n="communityTitle">Community</h2></div><p data-i18n="communityIntro">A future space to share experiences, learn from one another and connect without pressure to fit into a label.</p></div>
+ <div class="community-banner">
+  <div><span class="community-kicker" data-i18n="communityComing">COMMUNITY SPACE · IN DEVELOPMENT</span><h3 data-i18n="communityBannerTitle">Different experiences. A place to belong.</h3><p data-i18n="communityBannerText">The rooms below show how Community is planned. Group conversations are not open yet while we build privacy, safeguarding and moderation properly.</p></div>
+  <div class="community-symbol" aria-hidden="true">∞</div>
+ </div>
+ <div class="community-grid">
+  <article class="community-room room-general"><span class="room-icon">✳</span><h3 data-i18n="roomGeneral">General</h3><p data-i18n="roomGeneralText">Meet the community and talk about everyday life.</p><span class="room-status" data-i18n="roomPlanned">Planned room</span></article>
+  <article class="community-room room-adhd"><span class="room-icon">◌</span><h3>ADHD / TDAH</h3><p data-i18n="roomAdhdText">Exchange experiences around attention, energy and organisation.</p><span class="room-status" data-i18n="roomPlanned">Planned room</span></article>
+  <article class="community-room room-autism"><span class="room-icon">∞</span><h3 data-i18n="roomAutism">Autism</h3><p data-i18n="roomAutismText">Talk about sensory experiences, communication, routines and interests.</p><span class="room-status" data-i18n="roomPlanned">Planned room</span></article>
+  <article class="community-room room-audhd"><span class="room-icon">✺</span><h3>AuDHD</h3><p data-i18n="roomAudhdText">Explore experiences that can overlap between autism and ADHD.</p><span class="room-status" data-i18n="roomPlanned">Planned room</span></article>
+  <article class="community-room room-gifted"><span class="room-icon">✧</span><h3 data-i18n="roomGifted">Giftedness</h3><p data-i18n="roomGiftedText">Share learning experiences, interests and educational challenges.</p><span class="room-status" data-i18n="roomPlanned">Planned room</span></article>
+  <article class="community-room room-support"><span class="room-icon">♡</span><h3 data-i18n="roomSupport">Experiences & support</h3><p data-i18n="roomSupportText">Listen, share what has helped and support one another respectfully.</p><span class="room-status" data-i18n="roomPlanned">Planned room</span></article>
+ </div>
+ <div class="community-safety"><strong data-i18n="communitySafetyTitle">Safety comes first</strong><p data-i18n="communitySafetyText">Before opening conversations, Community needs clear rules, active moderation, reporting and blocking tools, privacy protections and safeguards for younger members. Test results will never be used to assign or restrict someone's room access.</p></div>
 </section>
 
 <section class="section resources-section" id="resources">
@@ -86,7 +116,7 @@
 
 <section class="about" id="about"><p class="eyebrow" data-i18n="aboutEyebrow">Our purpose</p><h2 data-i18n="aboutTitle">Understand yourself. Feel supported. Understand others.</h2><p data-i18n="aboutText">Mentes diferentes is here to make it a little easier to understand ourselves and one another. We believe different minds deserve patience, respect and curiosity — never quick labels or judgement.</p></section>
 </main>
-<footer><span>© 2026 Mentes diferentes</span><span data-i18n="footerNote">Educational information only. Not a diagnosis or a substitute for professional care.</span></footer>
+<footer><span>© 2026 Different Minds</span><span data-i18n="footerNote">Educational information only. Not a diagnosis or a substitute for professional care.</span></footer>
 
 <div class="modal" id="modal" aria-hidden="true"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><p class="eyebrow" id="modalTag">LEARN</p><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
 </body></html>
