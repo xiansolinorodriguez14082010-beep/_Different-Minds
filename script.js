@@ -144,7 +144,51 @@ document.getElementById("resultBtn").addEventListener("click",()=>{
   sections.push(`<section class="result-part result-highlight"><h4>${t("overlapTitle","Experiences appear in more than one area")}</h4><p>${t("exploreBoth","Because experiences appear in both areas, you may want to learn about ADHD, autism and the community term AuDHD. This does not mean you have AuDHD.")}</p></section>`);
  }
  sections.push(`<section class="result-part"><h4>${t("learningTitle","Your learning and curiosity profile")}</h4><p>${t("exploreLearning","Your answers mention curiosity, depth or learning pace. This exercise cannot determine giftedness.")}</p></section>`);
- box.innerHTML=`<h3>${t("resultHeading","What your answers may reflect")}</h3>${sections.join("")}<p class="result-disclaimer">${t("resultCaution","This reflection does not identify or rule out diagnoses. Experiences can overlap and may have other explanations. It has not been clinically validated.")}</p><p>${t("notDiagnosis","If these experiences concern you or affect daily life, you can discuss them with a qualified professional or a trusted adult.")}</p><p class="result-disclaimer">${t("noLabels","We have not assigned a label or calculated a probability. We grouped answers to suggest topics you may want to explore.")}</p>`;
+ const suggestedRooms=[];
+ if(adhdPattern && autismPattern) suggestedRooms.push("audhd","adhd","autism");
+ else if(adhdPattern) suggestedRooms.push("adhd");
+ else if(autismPattern) suggestedRooms.push("autism");
+ if(learningCount>=3) suggestedRooms.push("gifted");
+ if(suggestedRooms.length===0) suggestedRooms.push("general");
+ const roomNames={audhd:t("roomNameAudhd","AuDHD"),adhd:t("roomNameAdhd","ADHD / TDAH"),autism:t("roomNameAutism","Autism"),gifted:t("roomNameGifted","Giftedness"),general:t("roomNameGeneral","General")};
+ const roomLinks=suggestedRooms.map(id=>`<button type="button" class="result-room-link" data-open-room="${id}">${roomNames[id]} <span aria-hidden="true">→</span></button>`).join("");
+ const chatSuggestions=`<section class="result-chat-suggestions"><h4>${t("resultChatTitle","Rooms you may want to explore")}</h4><p>${t("resultChatNote","These are optional suggestions based on the topics in this reflection, not a diagnosis or a restriction. You can visit any room.")}</p><div class="result-room-links">${roomLinks}</div></section>`;
+ box.innerHTML=`<h3>${t("resultHeading","What your answers may reflect")}</h3>${sections.join("")}${chatSuggestions}<p class="result-disclaimer">${t("resultCaution","This reflection does not identify or rule out diagnoses. Experiences can overlap and may have other explanations. It has not been clinically validated.")}</p><p>${t("notDiagnosis","If these experiences concern you or affect daily life, you can discuss them with a qualified professional or a trusted adult.")}</p><p class="result-disclaimer">${t("noLabels","We have not assigned a label or calculated a probability. We grouped answers to suggest topics you may want to explore.")}</p>`;
  box.style.display="block";
  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+
+// Dedicated room pages: the hub opens a separate page for each planned room.
+Object.assign(translations.es, {
+ navCommunity:"Chat",
+ communityTitle:"Chat",
+ communityIntro:"Un espacio para conectar, compartir experiencias y conversar con personas con intereses similares.",
+ communityBannerText:"Elige una sala para abrir su propia página. Cada sala tendrá espacios para los idiomas previstos; las conversaciones llegarán cuando la privacidad, la protección y la moderación estén preparadas.",
+ chatRoomsEyebrow:"ENCUENTRA TU ESPACIO",
+ chatRoomsTitle:"Explora las salas",
+ chatRoomCount:"5 salas · previstas",
+ openRoom:"Entrar en la sala",
+ privateEyebrow:"ESPACIOS MÁS PEQUEÑOS",
+ privateTitle:"Grupos privados",
+ privateText:"Una futura opción para grupos moderados con invitación y permisos de acceso claros, por ejemplo, equipos de proyectos o grupos temáticos. No es una función de mensajes privados individuales.",
+ roomNameAudhd:"AuDHD",
+ roomNameAdhd:"TDAH / ADHD",
+ roomNameAutism:"Autismo",
+ roomNameGifted:"Altas capacidades",
+ roomNameGeneral:"General",
+ resultChatTitle:"Salas que quizá quieras explorar",
+ resultChatNote:"Son sugerencias opcionales basadas en los temas de esta reflexión, no un diagnóstico ni una restricción. Puedes visitar cualquier sala.",
+ roomAutism:"Autismo"
+});
+function openRoomPreview(roomId){
+ const allowedRooms=["audhd","adhd","autism","gifted","general"];
+ if(!allowedRooms.includes(roomId)) return;
+ window.location.href=`chat.html?room=${encodeURIComponent(roomId)}`;
+}
+document.addEventListener("click",event=>{
+ const roomButton=event.target.closest("[data-open-room]");
+ if(roomButton){
+  openRoomPreview(roomButton.dataset.openRoom);
+ }
 });

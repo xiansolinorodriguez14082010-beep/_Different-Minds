@@ -349,3 +349,117 @@ footer {
   body::before, body::after { animation: none !important; }
   .topic-card, .community-room, .button.primary { transition: none !important; }
 }
+
+
+/* DIFFERENT MINDS COMMUNITY — chat hub prototype */
+.chat-room-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 17px}
+.chat-room-heading h3{font:700 clamp(23px,3vw,31px)/1.15 "Atkinson Hyperlegible";margin:0;color:#3f4a42}
+.chat-room-heading .eyebrow{margin-bottom:7px}
+.room-count{font-size:11px;color:#786889;background:#eee8f2;padding:7px 12px;border-radius:20px;white-space:nowrap}
+.chat-room-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chat-room-grid .community-room{min-height:220px;position:relative}
+.room-open{border:0;background:transparent;color:#786889;font:700 12px "DM Sans";padding:0;margin:0 0 13px;cursor:pointer}
+.room-open span{display:inline-block;transition:transform .18s ease}
+.room-open:hover span{transform:translateX(4px)}
+.room-open:focus-visible,.language-chip:focus-visible,.result-room-link:focus-visible{outline:3px solid rgba(137,121,154,.4);outline-offset:3px;border-radius:7px}
+.community-room .room-status{align-self:flex-start}
+.community-room .room-open.active{color:#554568}
+.room-workspace{display:none;margin-top:22px;padding:27px;border:1px solid #e4dce9;border-radius:22px;background:rgba(255,253,250,.92);box-shadow:0 12px 32px rgba(105,91,120,.08)}
+.room-workspace.is-open{display:block;animation:workspace-in .24s ease-out}
+@keyframes workspace-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.workspace-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:19px;border-bottom:1px solid #eee8f0}
+.workspace-top .eyebrow{margin-bottom:6px}
+.workspace-top h3{font:700 28px "Atkinson Hyperlegible";margin:0;color:#625270}
+.workspace-top p:last-child{font-size:13px;color:#6f766f;margin:5px 0 0}
+.workspace-mark{width:53px;height:53px;display:grid;place-items:center;border-radius:17px;background:#eee8f2;color:#8a789b;font-size:30px;flex-shrink:0}
+.language-area{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:19px 0}
+.language-area h4,.preview-heading h4{font:700 16px "Atkinson Hyperlegible";margin:0 0 4px;color:#47534a}
+.language-area p{font-size:11px;color:#7a827b;margin:0;max-width:390px}
+.language-chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.language-chip{border:1px solid #e1d8e8;background:#faf8fb;color:#6e6279;border-radius:18px;padding:8px 12px;font:600 11px "DM Sans";cursor:pointer;transition:background .18s,border .18s}
+.language-chip.selected{background:#e9e2ef;border-color:#cfc1dc;color:#5e4f6c}
+.conversation-preview{border:1px solid #ece6ef;border-radius:16px;background:#fbfafc;padding:18px}
+.preview-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #eee9f0}
+.preview-heading h4{margin:0}
+.preview-heading>div>span{font-size:10px;color:#92909a}
+.preview-lock{font-size:10px;color:#8a789b;background:#f0ebf4;padding:6px 9px;border-radius:15px;white-space:nowrap}
+.demo-message{display:flex;gap:11px;align-items:flex-start;padding:14px 2px 3px}
+.demo-avatar{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#e4ebe1;color:#607665;font-weight:700;font-size:11px;flex-shrink:0}
+.demo-avatar.alt{background:#e8e1ee;color:#766586}
+.demo-message strong{font-size:11px;color:#566158}
+.demo-message p{font-size:12px;color:#6c756e;margin:3px 0 0}
+.preview-composer{margin-top:13px;border:1px dashed #dcd4e2;border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#92909a;font-size:11px}
+.preview-composer button{border:0;border-radius:16px;padding:7px 11px;background:#eee8f2;color:#7a6b88;font:600 10px "DM Sans"}
+.private-groups{display:flex;align-items:center;gap:17px;margin-top:20px;padding:20px 22px;border:1px solid #e8e2eb;border-radius:17px;background:linear-gradient(110deg,#f3eff5,#f5f4ef)}
+.private-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#e8e0ef;color:#786889;font-size:25px;flex-shrink:0}
+.private-groups>div:nth-child(2){flex:1}
+.private-groups .eyebrow{margin:0 0 3px}
+.private-groups h3{font:700 19px "Atkinson Hyperlegible";margin:0 0 4px;color:#51475b}
+.private-groups p:last-child{font-size:12px;color:#70776f;margin:0;max-width:760px}
+.result-chat-suggestions{padding:14px;margin:13px 0;background:#f7f3f8;border:1px solid #e7deeb;border-radius:13px}
+.result-chat-suggestions h4{font:700 16px "Atkinson Hyperlegible";margin:0 0 4px;color:#655575}
+.result-chat-suggestions p{font-size:11px;color:#6d716e;margin:0 0 10px}
+.result-room-links{display:flex;gap:8px;flex-wrap:wrap}
+.result-room-link{border:1px solid #d9cde2;background:#fffdfd;color:#6c5a7a;border-radius:18px;padding:8px 12px;font:600 11px "DM Sans";cursor:pointer}
+.result-room-link span{margin-left:4px}
+@media(max-width:900px){.chat-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.language-area{display:block}.language-chips{justify-content:flex-start;margin-top:13px}}
+@media(max-width:600px){.chat-room-grid{grid-template-columns:1fr}.chat-room-heading{align-items:flex-start;flex-direction:column}.room-workspace{padding:19px}.workspace-top h3{font-size:24px}.workspace-mark{width:43px;height:43px}.preview-heading{align-items:flex-start}.preview-composer{align-items:flex-start;flex-direction:column}.private-groups{align-items:flex-start;flex-wrap:wrap}.private-groups .room-status{margin-left:60px}}
+@media(prefers-reduced-motion:reduce){.room-workspace.is-open{animation:none}.room-open span{transition:none}}
+
+/* Dedicated Different Minds room pages */
+.chat-page{min-height:100vh;background:linear-gradient(135deg,#f7f3ed,#f0edf3 55%,#eef1ed)}
+.chat-header{position:sticky}
+.chat-header-actions{display:flex;align-items:center;gap:12px}
+.back-to-hub,.chat-home-link{font-size:12px;text-decoration:none;color:#756487;font-weight:700}
+.chat-shell{width:min(1240px,92vw);margin:38px auto 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:stretch;min-height:680px}
+.chat-sidebar,.chat-main{background:rgba(255,254,250,.88);border:1px solid #e8e1eb;border-radius:22px;box-shadow:0 12px 35px rgba(70,67,75,.055)}
+.chat-sidebar{padding:24px 17px;display:flex;flex-direction:column}
+.sidebar-heading{padding:5px 10px 24px;border-bottom:1px solid #eee8f0}
+.sidebar-heading h1{font:700 23px "Atkinson Hyperlegible";margin:0;color:#51465c}
+.sidebar-heading p:last-child{font-size:11px;color:#8b8290;margin:5px 0 0}
+.sidebar-section-label{font-size:9px;letter-spacing:.15em;font-weight:700;color:#9a8da2;padding:22px 10px 10px}
+.room-navigation{display:grid;gap:5px}
+.room-navigation a{display:flex;align-items:center;gap:11px;text-decoration:none;color:#59625d;padding:11px 12px;border-radius:12px;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease}
+.room-navigation a:hover,.room-navigation a.active{background:#eee8f2;color:#6d5e7c}
+.side-room-icon{width:24px;text-align:center;color:#8a789b;font-size:18px}
+.sidebar-note{display:flex;gap:11px;margin-top:auto;padding:16px 11px;background:#f4f0f5;border-radius:14px}
+.sidebar-note-icon{font-size:21px;color:#8a789b}
+.sidebar-note strong{font:700 13px "Atkinson Hyperlegible"}
+.sidebar-note p{font-size:11px;line-height:1.5;color:#77717b;margin:4px 0 8px}
+.sidebar-note .room-status{display:inline-block}
+.sidebar-back{margin:18px 9px 0;text-decoration:none;color:#786889;font-size:11px;font-weight:700}
+.chat-main{padding:30px;display:flex;flex-direction:column;gap:22px}
+.room-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:4px 2px 22px;border-bottom:1px solid #eee8f0}
+.room-title-block h2{font:700 clamp(30px,4vw,42px)/1.1 "Atkinson Hyperlegible";letter-spacing:-.03em;color:#51465c;margin:0 0 8px}
+.room-title-block p:last-child{font-size:13px;color:#737078;margin:0}
+.large-status{margin-top:7px;white-space:nowrap}
+.language-channel-panel{padding:21px;border-radius:17px;background:linear-gradient(120deg,#f0ebf4,#edf1ed)}
+.channel-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.channel-heading .eyebrow{margin-bottom:5px}
+.channel-heading h3{font:700 20px "Atkinson Hyperlegible";margin:0;color:#554b60}
+.channel-count{font-size:10px;color:#766784;background:#fffdfa;padding:6px 10px;border-radius:20px}
+.channel-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.channel-button{min-width:0;border:1px solid #e1d8e7;background:rgba(255,255,255,.68);color:#5c5861;border-radius:11px;padding:11px 9px;text-align:left;font:600 12px "DM Sans";cursor:pointer;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.channel-button.active{border-color:#a998b8;background:#fff;color:#695b78;box-shadow:0 3px 12px rgba(105,91,120,.08)}
+.channel-hash{color:#9a8da2;font-size:15px}
+.channel-state{width:100%;padding-left:14px;color:#9a929d;font-size:9px;font-weight:500}
+.empty-room{position:relative;overflow:hidden;flex:1;min-height:315px;border:1px dashed #d9cfdf;border-radius:18px;background:rgba(250,248,250,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 22px}
+.empty-room-art{position:absolute;inset:0;pointer-events:none;opacity:.3}
+.empty-room-art span{position:absolute;color:#b9a8c6;font-size:36px}
+.empty-room-art span:nth-child(1){top:12%;left:13%}.empty-room-art span:nth-child(2){right:12%;top:18%;font-size:48px}.empty-room-art span:nth-child(3){bottom:13%;left:20%}
+.empty-room-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:19px;background:#eee8f2;color:#806e90;font-size:30px;margin-bottom:15px;z-index:1}
+.empty-room .eyebrow,.empty-room h3,.empty-room>p,.empty-room>.room-status{z-index:1}
+.empty-room .eyebrow{margin-bottom:6px}
+.empty-room h3{font:700 clamp(21px,3vw,28px) "Atkinson Hyperlegible";color:#554b60;margin:0 0 9px}
+.empty-room>p:not(.eyebrow){max-width:520px;font-size:12px;color:#77717b;margin:0 0 16px}
+.chat-safety-strip{display:flex;gap:12px;align-items:flex-start;padding:15px 17px;background:#f0f1ed;border-radius:13px}
+.safety-symbol{font-size:20px;color:#8a789b}
+.chat-safety-strip p{font-size:11px;line-height:1.6;color:#6e746e;margin:0}
+.chat-safety-strip strong{color:#59645b}
+.chat-footer{max-width:1240px;margin:0 auto;padding:0 0 25px}
+@media(max-width:850px){.chat-shell{grid-template-columns:220px minmax(0,1fr);width:94vw}.chat-main{padding:22px}.channel-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.chat-shell{display:flex;flex-direction:column;margin:20px auto 35px}.chat-sidebar{padding:16px}.sidebar-heading{padding-bottom:12px}.sidebar-section-label{padding-top:14px}.room-navigation{grid-template-columns:repeat(2,minmax(0,1fr))}.room-navigation a{font-size:11px;padding:9px}.sidebar-note{margin-top:15px}.sidebar-back{display:none}.chat-main{padding:19px;min-height:650px}.room-topbar{display:block}.large-status{display:inline-block}.channel-list{grid-template-columns:repeat(2,minmax(0,1fr))}.chat-header-actions{gap:7px}.chat-home-link{display:none}.chat-footer{padding:0 4vw 20px}}
+@media(prefers-reduced-motion:reduce){.room-navigation a{transition:none}}
+
+.channel-notice{font-size:10px;color:#81758a;margin:11px 2px 0}
+.channel-button:focus-visible{outline:3px solid rgba(137,121,154,.35);outline-offset:2px}

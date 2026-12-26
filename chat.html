@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A planned Different Minds community room.">
+<title>Chat room — Different Minds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="chat.js"></script>
+</head>
+<body class="chat-page">
+<header class="header chat-header">
+  <a class="brand" href="index.html#home"><span class="brand-mark">m</span><span>Different Minds</span></a>
+  <div class="chat-header-actions">\n    <button class="lang" id="chatLangBtn" type="button">EN / ES</button>
+    <a class="back-to-hub" href="index.html#community">← <span data-copy="back">All rooms</span></a>
+    <a class="chat-home-link" href="index.html">Home</a>
+  </div>
+</header>
+<main class="chat-shell">
+  <aside class="chat-sidebar" aria-label="Chat rooms">
+    <div class="sidebar-heading">
+      <p class="eyebrow" data-copy="community">COMMUNITY</p>
+      <h1>Different Minds</h1>
+      <p data-copy="planned">A community in preparation</p>
+    </div>
+    <div class="sidebar-section-label" data-copy="rooms">ROOMS</div>
+    <nav class="room-navigation" id="roomNavigation">
+      <a href="chat.html?room=audhd" data-room-link="audhd"><span class="side-room-icon">✺</span><span>AuDHD</span></a>
+      <a href="chat.html?room=adhd" data-room-link="adhd"><span class="side-room-icon">◌</span><span>ADHD / TDAH</span></a>
+      <a href="chat.html?room=autism" data-room-link="autism"><span class="side-room-icon">∞</span><span data-copy="autism">Autism</span></a>
+      <a href="chat.html?room=gifted" data-room-link="gifted"><span class="side-room-icon">✧</span><span data-copy="gifted">Giftedness</span></a>
+      <a href="chat.html?room=general" data-room-link="general"><span class="side-room-icon">✳</span><span data-copy="general">General</span></a>
+    </nav>
+    <div class="sidebar-note">
+      <span class="sidebar-note-icon">⌑</span>
+      <div><strong data-copy="privateGroups">Private groups</strong><p data-copy="privateNote">Moderated invitation-only groups are planned for a later stage.</p><span class="room-status" data-copy="plannedStatus">Planned</span></div>
+    </div>
+    <a class="sidebar-back" href="index.html#community" data-copy="backToHub">← Back to chat home</a>
+  </aside>
+
+  <section class="chat-main" aria-labelledby="roomTitle">
+    <div class="room-topbar">
+      <div class="room-title-block">
+        <p class="eyebrow" data-copy="roomLabel">COMMUNITY ROOM</p>
+        <h2 id="roomTitle">General</h2>
+        <p id="roomDescription">Meet the community and talk about everyday life.</p>
+      </div>
+      <span class="room-status large-status" data-copy="notOpen">Not open yet</span>
+    </div>
+
+    <div class="language-channel-panel">
+      <div class="channel-heading">
+        <div><p class="eyebrow" data-copy="languageChannels">LANGUAGE CHANNELS</p><h3 data-copy="chooseLanguage">Choose a language space</h3></div>
+        <span class="channel-count" data-copy="fiveLanguages">5 planned</span>
+      </div>
+      <div class="channel-list" id="channelList" role="group" aria-label="Language spaces">
+        <button type="button" class="channel-button active" data-language="en"><span class="channel-hash">#</span> English <span class="channel-state" data-copy="plannedStatus">Planned</span></button>
+        <button type="button" class="channel-button" data-language="es"><span class="channel-hash">#</span> Español <span class="channel-state" data-copy="plannedStatus">Planned</span></button>
+        <button type="button" class="channel-button" data-language="fr"><span class="channel-hash">#</span> Français <span class="channel-state" data-copy="plannedStatus">Planned</span></button>
+        <button type="button" class="channel-button" data-language="hi"><span class="channel-hash">#</span> हिन्दी <span class="channel-state" data-copy="plannedStatus">Planned</span></button>
+        <button type="button" class="channel-button" data-language="ar" lang="ar" dir="rtl"><span class="channel-hash">#</span> العربية <span class="channel-state" data-copy="plannedStatus">Planned</span></button>
+      </div>
+    </div>
+
+    <div class="empty-room" id="emptyRoom">
+      <div class="empty-room-art" aria-hidden="true"><span>✧</span><span>∞</span><span>✺</span></div>
+      <div class="empty-room-icon">⌁</div>
+      <p class="eyebrow" data-copy="roomBeingPrepared">THIS ROOM IS BEING PREPARED</p>
+      <h3 data-copy="nothingHere">A space for future conversations.</h3>
+      <p data-copy="emptyDescription">There are no messages here yet. We are designing the rooms first; real conversations will only begin when accounts, privacy, safety tools and active moderation are ready.</p>
+      <span class="room-status" data-copy="previewOnly">Room preview · not live</span>
+    </div>
+
+    <div class="chat-safety-strip">
+      <span class="safety-symbol">♡</span>
+      <p><strong data-copy="safetyTitle">Your safety comes first.</strong> <span data-copy="safetyText">This is a visual prototype. There are no accounts, messages, uploads or private conversations. Please don't share personal information here.</span></p>
+    </div>
+  </section>
+</main>
+<footer class="chat-footer"><span>© 2026 Different Minds</span><span data-copy="footer">Educational information only. Community chat is not open yet.</span></footer>
+</body>
+</html>
