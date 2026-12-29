@@ -326,6 +326,9 @@
     if(gate) gate.hidden=!needsAuth;
     if(shell) shell.hidden=needsAuth;
   }
+  function notifyAuthChanged() {
+    window.dispatchEvent(new CustomEvent('dm-auth-changed',{detail:{user:currentUser}}));
+  }
   function bindEvents() {
     $$('[data-auth-open]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.authOpen)));
     $$('[data-auth-tab]').forEach(btn=>btn.addEventListener('click',()=>setTab(btn.dataset.authTab)));
@@ -365,13 +368,15 @@
       if(currentUser) await loadProfile();
       client.auth.onAuthStateChange((_event,session)=>{
         currentUser=session?.user||null;
+        notifyAuthChanged();
         if(currentUser) { setTimeout(async()=>{await loadProfile();updateHeader();applyChatGate();},0); }
         else {currentProfile=null;favoriteIds.clear();updateHeader();applyChatGate();}
       });
     }
     updateHeader(); applyChatGate();
+    notifyAuthChanged();
     if(!configured && document.body.classList.contains('chat-page')) setStatus(t('configMissing'));
   }
-  window.DMAuth={open,close,translate:translateAuth,getUser:()=>currentUser};
+  window.DMAuth={open,close,translate:translateAuth,getUser:()=>currentUser,getClient:()=>client};
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
