@@ -47,6 +47,52 @@ document.getElementById("menuBtn").addEventListener("click",()=>document.getElem
 
 
 // Additional bilingual copy for the expanded reflection and Community section.
+
+Object.assign(translations.es,{
+ communityIntro:"Un espacio moderado para compartir experiencias y conversar con respeto.",
+ communityComing:"COMUNIDAD MODERADA · PRUEBA",
+ communityBannerTitle:"Experiencias diferentes. Un lugar para compartir con moderación.",
+ communityBannerText:"Elige una sala y un idioma. Puedes enviar publicaciones breves de texto; una persona adulta moderadora debe aprobarlas antes de que las vea el resto. No hay mensajes privados ni archivos.",
+ chatRoomCount:"5 salas · prueba moderada",
+ roomPlanned:"Publicaciones revisadas",
+ privateText:"Los mensajes privados no están disponibles. Las publicaciones de las salas se revisan antes de mostrarse y los archivos están desactivados.",
+ communitySafetyTitle:"La moderación adulta es lo primero",
+ communitySafetyText:"Cada publicación permanece privada para quien la envía hasta que una persona adulta moderadora la aprueba. No compartas nombres, datos de contacto, información del centro educativo, contraseñas ni otros datos privados. No hay mensajes privados ni archivos."
+});
+Object.assign(translations.fr,{
+ communityIntro:"Un espace modéré pour partager des expériences et échanger avec respect.",
+ communityComing:"COMMUNAUTÉ MODÉRÉE · PILOTE",
+ communityBannerTitle:"Des expériences différentes. Un lieu pour partager en toute sécurité.",
+ communityBannerText:"Choisissez un salon et une langue. Vous pouvez envoyer de courts messages texte ; un adulte modérateur doit les approuver avant qu’ils soient visibles par les autres. Pas de messages privés ni de fichiers.",
+ chatRoomCount:"5 salons · pilote modéré",
+ roomPlanned:"Publications vérifiées",
+ privateText:"Les messages privés ne sont pas disponibles. Les publications sont vérifiées avant affichage et les fichiers sont désactivés.",
+ communitySafetyTitle:"La modération par un adulte passe avant tout",
+ communitySafetyText:"Chaque publication reste privée pour son auteur jusqu’à son approbation par un modérateur adulte. Ne partagez pas de noms, de coordonnées, d’informations sur votre établissement scolaire, de mots de passe ni d’autres données privées. Pas de messages privés ni de fichiers."
+});
+Object.assign(translations.hi,{
+ communityIntro:"अनुभव साझा करने और सम्मानपूर्वक बातचीत करने के लिए मॉडरेट किया गया स्थान।",
+ communityComing:"मॉडरेट किया गया समुदाय · परीक्षण",
+ communityBannerTitle:"अलग-अलग अनुभव। सुरक्षित रूप से साझा करने की जगह।",
+ communityBannerText:"एक कमरा और भाषा चुनें। आप छोटे टेक्स्ट संदेश भेज सकते हैं; दूसरे सदस्यों को दिखने से पहले एक भरोसेमंद वयस्क मॉडरेटर को उन्हें मंज़ूरी देनी होगी। निजी संदेश या फ़ाइलें उपलब्ध नहीं हैं।",
+ chatRoomCount:"5 कमरे · मॉडरेट परीक्षण",
+ roomPlanned:"जाँची गई पोस्ट",
+ privateText:"निजी संदेश उपलब्ध नहीं हैं। पोस्ट सबको दिखने से पहले जाँची जाती हैं और फ़ाइलें बंद हैं।",
+ communitySafetyTitle:"वयस्क मॉडरेशन सबसे पहले",
+ communitySafetyText:"हर पोस्ट मंज़ूरी मिलने तक केवल उसे भेजने वाले को दिखाई देती है। नाम, संपर्क विवरण, स्कूल की जानकारी, पासवर्ड या अन्य निजी जानकारी साझा न करें। निजी संदेश या फ़ाइलें उपलब्ध नहीं हैं।"
+});
+Object.assign(translations.ar,{
+ communityIntro:"مساحة خاضعة للإشراف لمشاركة التجارب والتواصل باحترام.",
+ communityComing:"مجتمع خاضع للإشراف · تجربة",
+ communityBannerTitle:"تجارب مختلفة. مساحة للمشاركة مع الإشراف.",
+ communityBannerText:"اختر غرفة ولغة. يمكنك إرسال منشورات نصية قصيرة؛ ويجب أن يوافق عليها مشرف بالغ موثوق قبل أن يراها الأعضاء الآخرون. لا توجد رسائل خاصة أو ملفات.",
+ chatRoomCount:"5 غرف · تجربة خاضعة للإشراف",
+ roomPlanned:"منشورات تمت مراجعتها",
+ privateText:"الرسائل الخاصة غير متاحة. تتم مراجعة المنشورات قبل عرضها، كما أن رفع الملفات معطّل.",
+ communitySafetyTitle:"إشراف البالغين يأتي أولاً",
+ communitySafetyText:"تظل كل مشاركة خاصة بصاحبها حتى يوافق عليها مشرف بالغ. لا تشارك الأسماء أو بيانات الاتصال أو معلومات المدرسة أو كلمات المرور أو أي معلومات خاصة أخرى. لا توجد رسائل خاصة أو ملفات."
+});
+
 Object.assign(translations.es, {
  languageLabel:"Idioma",
  navCommunity:"Comunidad",
