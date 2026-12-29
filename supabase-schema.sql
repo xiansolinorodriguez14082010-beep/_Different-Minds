@@ -52,7 +52,7 @@ create or replace function public.handle_new_dm_user()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   candidate text;
@@ -64,7 +64,7 @@ begin
   end if;
 
   loop
-    insert into public.profiles (id, username, avatar)
+   insert into public.profiles (id, username, avatar)
     values (new.id, candidate, coalesce(nullif(new.raw_user_meta_data ->> 'avatar', ''), '✦'))
     on conflict (username) do nothing;
     get diagnostics inserted_count = row_count;
