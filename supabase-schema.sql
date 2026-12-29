@@ -144,7 +144,8 @@ create index if not exists chat_messages_user_created_idx
 alter table public.chat_messages enable row level security;
 
 revoke all on public.chat_messages from anon, authenticated;
-grant select, insert on public.chat_messages to authenticated;
+grant select on public.chat_messages to authenticated;
+grant insert (user_id, room_id, language, body) on public.chat_messages to authenticated;
 grant update (status, moderated_at, moderated_by) on public.chat_messages to authenticated;
 
 drop policy if exists "Read approved messages or own pending messages" on public.chat_messages;
@@ -240,7 +241,8 @@ create index if not exists chat_reports_status_created_idx
 alter table public.chat_reports enable row level security;
 
 revoke all on public.chat_reports from anon, authenticated;
-grant select, insert on public.chat_reports to authenticated;
+grant select on public.chat_reports to authenticated;
+grant insert (message_id, reporter_id, reason, details) on public.chat_reports to authenticated;
 grant update (review_status, reviewed_at, reviewed_by) on public.chat_reports to authenticated;
 
 drop policy if exists "Read own reports or all reports as moderator" on public.chat_reports;
