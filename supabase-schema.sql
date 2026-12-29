@@ -98,15 +98,29 @@ for each row execute procedure public.set_dm_profile_updated_at();
 -- There are no direct messages, uploads, public profiles or anonymous posting.
 -- ---------------------------------------------------------------------------
 
+-- This list is writable only by the project owner in the Supabase dashboard.
+-- Never grant moderator access to ordinary member accounts.
+create table if not exists public.chat_moderators (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table public.chat_moderators enable row level security;
+revoke all on public.chat_moderators from anon, authenticated;
+
+-- Security-definer helper checks only whether the signed-in user is a moderator.
 create or replace function public.is_dm_chat_moderator()
 returns boolean
 language sql
 stable
+security definer
 set search_path = ''
-as $$
-  select coalesce((auth.jwt() -> 'app_metadata' ->> 'dm_role') = 'moderator', false);
-$$;
+as $
+  select exists (
+    select 1 from public.chat_moderators m where m.user_id = auth.uid()
+  );
+$;
 
+revoke all on function public.is_dm_chat_moderator() from public, anon;
 grant execute on function public.is_dm_chat_moderator() to authenticated;
 
 create table if not exists public.chat_messages (
