@@ -1,50 +1,37 @@
 const rooms={
- audhd:{en:["AuDHD","Explore experiences that can overlap between autism and ADHD."],es:["AuDHD","Explora experiencias que pueden coincidir entre autismo y TDAH."]},
- adhd:{en:["ADHD / TDAH","Exchange experiences around attention, energy and organisation."],es:["TDAH / ADHD","Comparte experiencias sobre atención, energía y organización."]},
- autism:{en:["Autism","Talk about sensory experiences, communication, routines and interests."],es:["Autismo","Habla sobre experiencias sensoriales, comunicación, rutinas e intereses."]},
- gifted:{en:["Giftedness","Share learning experiences, interests and educational challenges."],es:["Altas capacidades","Comparte experiencias de aprendizaje, intereses y retos educativos."]},
- general:{en:["General","Meet the community and talk about everyday life."],es:["General","Conoce a la comunidad y habla sobre el día a día."]}
+ audhd:{en:["AuDHD","Explore experiences that can overlap between autism and ADHD."],es:["AuDHD","Explora experiencias que pueden coincidir entre autismo y TDAH."],fr:["AuDHD","Découvrir les expériences qui peuvent se recouper entre autisme et TDAH."],hi:["AuDHD","ऑटिज़्म और ADHD से जुड़े हो सकने वाले अनुभवों को जानें।"],ar:["AuDHD","استكشف التجارب التي قد تتداخل بين التوحّد واضطراب ADHD."]},
+ adhd:{en:["ADHD / TDAH","Exchange experiences around attention, energy and organisation."],es:["TDAH / ADHD","Comparte experiencias sobre atención, energía y organización."],fr:["TDAH","Échanger autour de l’attention, de l’énergie et de l’organisation."],hi:["ADHD","ध्यान, ऊर्जा और संगठन से जुड़े अनुभव साझा करें।"],ar:["ADHD","تبادل التجارب المتعلقة بالانتباه والطاقة والتنظيم."]},
+ autism:{en:["Autism","Talk about sensory experiences, communication, routines and interests."],es:["Autismo","Habla sobre experiencias sensoriales, comunicación, rutinas e intereses."],fr:["Autisme","Parler des expériences sensorielles, de la communication, des routines et des centres d’intérêt."],hi:["ऑटिज़्म","संवेदी अनुभवों, संवाद, दिनचर्या और रुचियों पर बात करें।"],ar:["التوحّد","تحدث عن التجارب الحسية والتواصل والروتين والاهتمامات."]},
+ gifted:{en:["Giftedness","Share learning experiences, interests and educational challenges."],es:["Altas capacidades","Comparte experiencias de aprendizaje, intereses y retos educativos."],fr:["Haut potentiel","Partager des expériences d’apprentissage, des centres d’intérêt et des défis scolaires."],hi:["उच्च क्षमताएँ","सीखने के अनुभव, रुचियाँ और शैक्षिक चुनौतियाँ साझा करें।"],ar:["القدرات العالية","شارك تجارب التعلّم والاهتمامات والتحديات التعليمية."]},
+ general:{en:["General","Meet the community and talk about everyday life."],es:["General","Conoce a la comunidad y habla sobre el día a día."],fr:["Général","Faire connaissance et parler du quotidien."],hi:["सामान्य","समुदाय से मिलें और रोज़मर्रा की ज़िंदगी पर बात करें।"],ar:["عام","تعرّف إلى المجتمع وتحدث عن الحياة اليومية."]}
 };
 const copy={
- en:{
-  back:"All rooms",community:"COMMUNITY",planned:"A community in preparation",rooms:"ROOMS",autism:"Autism",gifted:"Giftedness",general:"General",privateGroups:"Private groups",privateNote:"Moderated invitation-only groups are planned for a later stage.",plannedStatus:"Planned",backToHub:"← Back to chat home",roomLabel:"COMMUNITY ROOM",notOpen:"Not open yet",languageChannels:"LANGUAGE CHANNELS",chooseLanguage:"Choose a language space",fiveLanguages:"5 planned",roomBeingPrepared:"THIS ROOM IS BEING PREPARED",nothingHere:"A space for future conversations.",emptyDescription:"There are no messages here yet. We are designing the rooms first; real conversations will only begin when accounts, privacy, safety tools and active moderation are ready.",previewOnly:"Room preview · not live",safetyTitle:"Your safety comes first.",safetyText:"This is a visual prototype. There are no accounts, messages, uploads or private conversations. Please don't share personal information here.",footer:"Educational information only. Community chat is not open yet.",selected:"Selected",channelPending:"This language space is planned and is not open yet."
- },
- es:{
-  back:"Todas las salas",community:"COMUNIDAD",planned:"Una comunidad en preparación",rooms:"SALAS",autism:"Autismo",gifted:"Altas capacidades",general:"General",privateGroups:"Grupos privados",privateNote:"Más adelante se prevén grupos moderados con invitación.",plannedStatus:"Prevista",backToHub:"← Volver al inicio del chat",roomLabel:"SALA DE LA COMUNIDAD",notOpen:"Aún no abierta",languageChannels:"CANALES POR IDIOMA",chooseLanguage:"Elige un espacio por idioma",fiveLanguages:"5 previstos",roomBeingPrepared:"ESTA SALA ESTÁ EN PREPARACIÓN",nothingHere:"Un espacio para futuras conversaciones.",emptyDescription:"Todavía no hay mensajes. Primero estamos diseñando las salas; las conversaciones reales solo empezarán cuando estén preparados las cuentas, la privacidad, las herramientas de seguridad y la moderación activa.",previewOnly:"Vista previa · no está activa",safetyTitle:"Tu seguridad es lo primero.",safetyText:"Esto es un prototipo visual. No hay cuentas, mensajes, archivos ni conversaciones privadas. No compartas aquí información personal.",footer:"Información educativa. El chat comunitario aún no está abierto.",selected:"Seleccionado",channelPending:"Este espacio por idioma está previsto, pero todavía no está abierto."
- }
+ en:{home:"Home",audhd:"AuDHD",adhd:"ADHD / TDAH",back:"All rooms",community:"COMMUNITY",planned:"A community in preparation",rooms:"ROOMS",autism:"Autism",gifted:"Giftedness",general:"General",privateGroups:"Private groups",privateNote:"Moderated invitation-only groups are planned for a later stage.",plannedStatus:"Planned",backToHub:"← Back to chat home",roomLabel:"COMMUNITY ROOM",notOpen:"Not open yet",languageChannels:"LANGUAGE CHANNELS",chooseLanguage:"Choose a language space",fiveLanguages:"5 planned",roomBeingPrepared:"THIS ROOM IS BEING PREPARED",nothingHere:"A space for future conversations.",emptyDescription:"There are no messages here yet. We are designing the rooms first; real conversations will only begin when accounts, privacy, safety tools and active moderation are ready.",previewOnly:"Room preview · not live",safetyTitle:"Your safety comes first.",safetyText:"This is a visual prototype. There are no accounts, messages, uploads or private conversations. Please don't share personal information here.",footer:"Educational information only. Community chat is not open yet.",selected:"Selected",channelPending:"This language space is planned and is not open yet."},
+ es:{home:"Inicio",audhd:"AuDHD",adhd:"TDAH / ADHD",back:"Todas las salas",community:"COMUNIDAD",planned:"Una comunidad en preparación",rooms:"SALAS",autism:"Autismo",gifted:"Altas capacidades",general:"General",privateGroups:"Grupos privados",privateNote:"Más adelante se prevén grupos moderados con invitación.",plannedStatus:"Prevista",backToHub:"← Volver al inicio del chat",roomLabel:"SALA DE LA COMUNIDAD",notOpen:"Aún no abierta",languageChannels:"CANALES POR IDIOMA",chooseLanguage:"Elige un espacio por idioma",fiveLanguages:"5 previstos",roomBeingPrepared:"ESTA SALA ESTÁ EN PREPARACIÓN",nothingHere:"Un espacio para futuras conversaciones.",emptyDescription:"Todavía no hay mensajes. Primero estamos diseñando las salas; las conversaciones reales solo empezarán cuando estén preparados las cuentas, la privacidad, las herramientas de seguridad y la moderación activa.",previewOnly:"Vista previa · no está activa",safetyTitle:"Tu seguridad es lo primero.",safetyText:"Esto es un prototipo visual. No hay cuentas, mensajes, archivos ni conversaciones privadas. No compartas aquí información personal.",footer:"Información educativa. El chat comunitario aún no está abierto.",selected:"Seleccionado",channelPending:"Este espacio por idioma está previsto, pero todavía no está abierto."},
+ fr:{home:"Accueil",audhd:"AuDHD",adhd:"TDAH",back:"Tous les salons",community:"COMMUNAUTÉ",planned:"Une communauté en préparation",rooms:"SALONS",autism:"Autisme",gifted:"Haut potentiel",general:"Général",privateGroups:"Groupes privés",privateNote:"Des groupes modérés sur invitation sont prévus pour une étape ultérieure.",plannedStatus:"Prévu",backToHub:"← Retour à l’accueil du chat",roomLabel:"SALON COMMUNAUTAIRE",notOpen:"Pas encore ouvert",languageChannels:"ESPACES PAR LANGUE",chooseLanguage:"Choisissez un espace linguistique",fiveLanguages:"5 prévus",roomBeingPrepared:"CE SALON EST EN PRÉPARATION",nothingHere:"Un espace pour de futures conversations.",emptyDescription:"Il n’y a pas encore de messages. Nous préparons d’abord les salons ; les conversations ne commenceront que lorsque les comptes, la confidentialité, les outils de sécurité et la modération active seront prêts.",previewOnly:"Aperçu du salon · non actif",safetyTitle:"Votre sécurité passe avant tout.",safetyText:"Il s’agit d’un prototype visuel. Il n’y a ni comptes, ni messages, ni fichiers, ni conversations privées. Ne partagez pas d’informations personnelles ici.",footer:"Informations éducatives uniquement. Le chat communautaire n’est pas encore ouvert.",selected:"Sélectionné",channelPending:"Cet espace linguistique est prévu, mais n’est pas encore ouvert."},
+ hi:{home:"होम",audhd:"AuDHD",adhd:"ADHD",back:"सभी कमरे",community:"समुदाय",planned:"समुदाय निर्माणाधीन है",rooms:"कमरे",autism:"ऑटिज़्म",gifted:"उच्च क्षमताएँ",general:"सामान्य",privateGroups:"निजी समूह",privateNote:"बाद के चरण में आमंत्रण-आधारित मॉडरेट किए गए समूह प्रस्तावित हैं।",plannedStatus:"प्रस्तावित",backToHub:"← चैट के मुख्य पेज पर लौटें",roomLabel:"समुदाय कक्ष",notOpen:"अभी खुला नहीं है",languageChannels:"भाषा के अनुसार स्थान",chooseLanguage:"भाषा का स्थान चुनें",fiveLanguages:"5 प्रस्तावित",roomBeingPrepared:"यह कमरा तैयार किया जा रहा है",nothingHere:"भविष्य की बातचीत के लिए एक जगह।",emptyDescription:"अभी यहाँ कोई संदेश नहीं है। पहले हम कमरों को तैयार कर रहे हैं; वास्तविक बातचीत तभी शुरू होगी जब खाते, निजता, सुरक्षा साधन और सक्रिय मॉडरेशन तैयार होंगे।",previewOnly:"कमरे का पूर्वावलोकन · लाइव नहीं",safetyTitle:"आपकी सुरक्षा सबसे पहले है।",safetyText:"यह केवल दृश्य प्रोटोटाइप है। यहाँ खाते, संदेश, अपलोड या निजी बातचीत नहीं हैं। कृपया यहाँ निजी जानकारी साझा न करें।",footer:"केवल शैक्षिक जानकारी। समुदाय चैट अभी खुली नहीं है।",selected:"चयनित",channelPending:"यह भाषा स्थान प्रस्तावित है और अभी खुला नहीं है।"},
+ ar:{home:"الرئيسية",audhd:"AuDHD",adhd:"ADHD",back:"كل الغرف",community:"المجتمع",planned:"مجتمع قيد الإعداد",rooms:"الغرف",autism:"التوحّد",gifted:"القدرات العالية",general:"عام",privateGroups:"مجموعات خاصة",privateNote:"من المخطط توفير مجموعات خاضعة للإشراف وتعمل بالدعوات في مرحلة لاحقة.",plannedStatus:"مخطط",backToHub:"العودة إلى صفحة المحادثة الرئيسية ←",roomLabel:"غرفة مجتمعية",notOpen:"لم تُفتح بعد",languageChannels:"مساحات حسب اللغة",chooseLanguage:"اختر مساحة لغوية",fiveLanguages:"5 مخططة",roomBeingPrepared:"يجري إعداد هذه الغرفة",nothingHere:"مساحة لمحادثات مستقبلية.",emptyDescription:"لا توجد رسائل هنا بعد. نعمل أولاً على إعداد الغرف؛ ولن تبدأ المحادثات الفعلية إلا بعد تجهيز الحسابات والخصوصية وأدوات السلامة والإشراف الفعّال.",previewOnly:"معاينة الغرفة · غير مباشرة",safetyTitle:"سلامتك تأتي أولاً.",safetyText:"هذا نموذج مرئي فقط. لا توجد حسابات أو رسائل أو ملفات مرفوعة أو محادثات خاصة. يرجى عدم مشاركة معلومات شخصية هنا.",footer:"معلومات تثقيفية فقط. لم تُفتح محادثات المجتمع بعد.",selected:"محدد",channelPending:"هذه المساحة اللغوية مخططة لكنها لم تُفتح بعد."}
 };
-let language=localStorage.getItem("dm-chat-language")||"en";
-if(!["en","es"].includes(language)) language="en";
+let language=localStorage.getItem("dm-language")||"en";
+if(!["en","es","fr","hi","ar"].includes(language)) language="en";
 const params=new URLSearchParams(window.location.search);
 const roomId=params.get("room")||"general";
 const room=rooms[roomId]||rooms.general;
+const langSelect=document.getElementById("chatLangSelect");
 function applyLanguage(){
  document.documentElement.lang=language;
- document.querySelectorAll("[data-copy]").forEach(el=>{
-  const key=el.dataset.copy;
-  if(copy[language][key]) el.textContent=copy[language][key];
- });
- const channelNotice=document.getElementById("channelNotice");
- if(channelNotice) channelNotice.textContent=(document.querySelector("[data-language].active")?.textContent.trim()||"English")+" · "+copy[language].channelPending;
+ document.documentElement.dir=language==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-copy]").forEach(el=>{const key=el.dataset.copy;el.textContent=copy[language][key]||copy.en[key]||el.textContent;});
+ document.querySelectorAll("[data-language]").forEach(item=>item.classList.toggle("active",item.dataset.language===language));
+ const active=document.querySelector("[data-language].active");
+ const notice=document.getElementById("channelNotice");
+ if(notice) notice.textContent=(active?.textContent.trim()||"English")+" · "+copy[language].channelPending;
  const details=room[language]||room.en;
  document.getElementById("roomTitle").textContent=details[0];
  document.getElementById("roomDescription").textContent=details[1];
- document.getElementById("chatLangBtn").textContent=language==="en"?"EN / ES":"ES / EN";
+ if(langSelect) langSelect.value=language;
 }
-document.querySelectorAll("[data-room-link]").forEach(link=>{
- link.classList.toggle("active",link.dataset.roomLink===roomId);
- if(link.dataset.roomLink===roomId) link.setAttribute("aria-current","page");
-});
-document.getElementById("chatLangBtn").addEventListener("click",()=>{
- language=language==="en"?"es":"en";
- localStorage.setItem("dm-chat-language",language);
- applyLanguage();
-});
-document.querySelectorAll("[data-language]").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll("[data-language]").forEach(item=>item.classList.toggle("active",item===button));
-  const pending=document.getElementById("channelNotice");
-  if(pending) pending.textContent=button.textContent.trim()+" · "+copy[language].channelPending;
- });
-});
+document.querySelectorAll("[data-room-link]").forEach(link=>{link.classList.toggle("active",link.dataset.roomLink===roomId);if(link.dataset.roomLink===roomId)link.setAttribute("aria-current","page");});
+langSelect.addEventListener("change",()=>{language=langSelect.value;localStorage.setItem("dm-language",language);applyLanguage();});
+document.querySelectorAll("[data-language]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-language]").forEach(item=>item.classList.toggle("active",item===button));const pending=document.getElementById("channelNotice");if(pending)pending.textContent=button.textContent.trim()+" · "+copy[language].channelPending;}));
 applyLanguage();

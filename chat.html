@@ -9,17 +9,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="supabase-config.js"></script>
+<script defer src="auth.js"></script>
 <script defer src="chat.js"></script>
 </head>
 <body class="chat-page">
 <header class="header chat-header">
   <a class="brand" href="index.html#home"><span class="brand-mark">m</span><span>Different Minds</span></a>
-  <div class="chat-header-actions">\n    <button class="lang" id="chatLangBtn" type="button">EN / ES</button>
+  <div class="chat-header-actions">
+    <div class="auth-header" id="authHeader"><button class="auth-header-button login" type="button" data-auth-open="login" data-auth="loginTab">Log in</button><button class="auth-header-button signup" type="button" data-auth-open="signup" data-auth="signupTab">Sign up</button></div><div class="user-menu-wrap" id="userMenuWrap" hidden><button class="user-avatar-button" id="userAvatarButton" type="button" aria-label="Open account menu">✦</button><div class="user-dropdown" id="userDropdown" hidden><button type="button" data-user-menu="profile" data-auth="myProfile">My profile</button><button type="button" data-user-menu="favorites" data-auth="favorites">Favorites</button><button type="button" data-user-menu="settings" data-auth="settings">Settings</button><button type="button" data-user-menu="logout" data-auth="logout">Log out</button></div></div>
+    <select class="lang-select" id="chatLangSelect" aria-label="Choose language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select>
     <a class="back-to-hub" href="index.html#community">← <span data-copy="back">All rooms</span></a>
-    <a class="chat-home-link" href="index.html">Home</a>
+    <a class="chat-home-link" href="index.html" data-copy="home">Home</a>
   </div>
 </header>
-<main class="chat-shell">
+<section class="chat-auth-gate" id="chatAuthGate" hidden><div class="chat-auth-card"><span class="chat-auth-symbol">∞</span><p class="eyebrow" data-auth="communityAccess">COMMUNITY ACCESS</p><h1 data-auth="chatSignInTitle">Sign in to enter the rooms</h1><p data-auth="chatSignInText">You can explore all educational content without an account. A Different Minds account is required to enter the community room previews.</p><div class="chat-auth-buttons"><button class="button primary" type="button" data-auth-open="login" data-auth="loginButton">Log in</button><button class="button secondary" type="button" data-auth-open="signup" data-auth="signupButton">Create account</button><a href="index.html#learn" data-auth="backToLearning">Back to learning</a></div><p class="auth-safety" data-auth="chatNotLive">The rooms are still previews. There are no live messages or private conversations.</p></div></section>
+<main class="chat-shell" id="chatShell">
   <aside class="chat-sidebar" aria-label="Chat rooms">
     <div class="sidebar-heading">
       <p class="eyebrow" data-copy="community">COMMUNITY</p>
@@ -28,8 +34,8 @@
     </div>
     <div class="sidebar-section-label" data-copy="rooms">ROOMS</div>
     <nav class="room-navigation" id="roomNavigation">
-      <a href="chat.html?room=audhd" data-room-link="audhd"><span class="side-room-icon">✺</span><span>AuDHD</span></a>
-      <a href="chat.html?room=adhd" data-room-link="adhd"><span class="side-room-icon">◌</span><span>ADHD / TDAH</span></a>
+      <a href="chat.html?room=audhd" data-room-link="audhd"><span class="side-room-icon">✺</span><span data-copy="audhd">AuDHD</span></a>
+      <a href="chat.html?room=adhd" data-room-link="adhd"><span class="side-room-icon">◌</span><span data-copy="adhd">ADHD / TDAH</span></a>
       <a href="chat.html?room=autism" data-room-link="autism"><span class="side-room-icon">∞</span><span data-copy="autism">Autism</span></a>
       <a href="chat.html?room=gifted" data-room-link="gifted"><span class="side-room-icon">✧</span><span data-copy="gifted">Giftedness</span></a>
       <a href="chat.html?room=general" data-room-link="general"><span class="side-room-icon">✳</span><span data-copy="general">General</span></a>
@@ -65,13 +71,13 @@
       </div>
     </div>
 
-    <div class="empty-room" id="emptyRoom">
-      <div class="empty-room-art" aria-hidden="true"><span>✧</span><span>∞</span><span>✺</span></div>
-      <div class="empty-room-icon">⌁</div>
-      <p class="eyebrow" data-copy="roomBeingPrepared">THIS ROOM IS BEING PREPARED</p>
-      <h3 data-copy="nothingHere">A space for future conversations.</h3>
-      <p data-copy="emptyDescription">There are no messages here yet. We are designing the rooms first; real conversations will only begin when accounts, privacy, safety tools and active moderation are ready.</p>
-      <span class="room-status" data-copy="previewOnly">Room preview · not live</span>
+    <div class="aqua-chat-preview" id="emptyRoom">
+      <div class="aqua-preview-note"><span>💧</span><div><strong>Conversation preview</strong><small>Illustrative messages · not a live community</small></div><span class="preview-pill">DESIGN PREVIEW</span></div>
+      <div class="sample-message"><div class="sample-avatar sample-avatar-one">✦</div><div class="sample-body"><div class="sample-meta"><strong>RiverMind</strong><time>Example · 17:24</time></div><div class="sample-bubble">Hi everyone! What helps you feel comfortable when meeting new people? 💙</div></div></div>
+      <div class="sample-message"><div class="sample-avatar sample-avatar-two">☁</div><div class="sample-body"><div class="sample-meta"><strong>BlueOrbit</strong><time>Example · 17:26</time></div><div class="sample-bubble sample-bubble-soft">For me, knowing what to expect makes a difference. I like when people are clear and kind.</div></div></div>
+      <div class="sample-message sample-own"><div class="sample-body"><div class="sample-meta"><strong>Your preview</strong><time>Example · 17:29</time></div><div class="sample-bubble">That makes sense. Different things work for different people. 🌊</div></div><div class="sample-avatar sample-avatar-own">∞</div></div>
+      <div class="preview-composer"><span class="composer-plus">＋</span><span>Messaging will be available after safety testing and moderation setup.</span><button type="button" disabled aria-label="Sending disabled">➤</button></div>
+      <p class="preview-caption">Sample names and messages are fictional interface examples, not real members or testimonials.</p>
     </div>
 
     <div class="chat-safety-strip">

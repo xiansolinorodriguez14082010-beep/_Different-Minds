@@ -10,17 +10,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script defer src="script.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="supabase-config.js"></script>
+<script defer src="auth.js"></script>
 </head>
 <body>
 <header class="header">
   <a class="brand" href="#home"><span class="brand-mark">m</span><span>Different Minds</span></a>
   <nav id="nav">
-    <a href="#learn" data-i18n="navLearn">Learn</a><a href="#tests" data-i18n="navTests">Self-exploration</a>
-    <a href="#everyday" data-i18n="navEveryday">Everyday life</a><a href="#community" data-i18n="navCommunity">Chat</a><a href="#resources" data-i18n="navResources">Resources</a>
+    <a href="#learn" data-i18n="navLearn">Learn</a><a href="#community" data-i18n="navCommunity">Community</a><a href="#tests" data-i18n="navTests">Self-exploration</a>
+    <a href="#everyday" data-i18n="navEveryday">Everyday life</a><a href="#resources" data-i18n="navResources">Resources</a>
   </nav>
-  <div class="header-actions"><button class="lang" id="langBtn" type="button">EN / ES</button><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
+  <div class="header-actions"><label class="language-label" for="langSelect" data-i18n="languageLabel">Language</label><select class="lang-select" id="langSelect" aria-label="Choose language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><div class="auth-header" id="authHeader"><button class="auth-header-button login" type="button" data-auth-open="login" data-auth="loginTab">Log in</button><button class="auth-header-button signup" type="button" data-auth-open="signup" data-auth="signupTab">Sign up</button></div><div class="user-menu-wrap" id="userMenuWrap" hidden><button class="user-avatar-button" id="userAvatarButton" type="button" aria-label="Open account menu">✦</button><div class="user-dropdown" id="userDropdown" hidden><button type="button" data-user-menu="profile" data-auth="myProfile">My profile</button><button type="button" data-user-menu="favorites" data-auth="favorites">Favorites</button><button type="button" data-user-menu="settings" data-auth="settings">Settings</button><button type="button" data-user-menu="logout" data-auth="logout">Log out</button></div></div><button class="menu" id="menuBtn" aria-label="Open menu" data-i18n-aria="menuLabel">☰</button></div>
 </header>
 <main id="home">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow" data-i18n="eyebrow">A place to feel understood — and understand others</p>
+    <h1 data-i18n="heroTitle">Different minds.<br><em>And many ways to experience the world.</em></h1>
+    <p class="lead" data-i18n="heroText">Curious about how your mind works? Or trying to understand someone else's? Start here. Explore different ways of thinking, find words for experiences that can be hard to explain, and remember: you don't have to figure everything out at once.</p>
+    <div class="hero-actions"><a class="button primary" href="#learn" data-i18n="exploreBtn">Explore the topics</a><a class="button secondary" href="#tests" data-i18n="testsBtn">Try self-exploration</a><button class="button secondary account-hero-button" type="button" data-auth-open="login" data-auth="loginTab">Log in</button><button class="button account-hero-signup" type="button" data-auth-open="signup" data-auth="signupTab">Sign up</button></div>
+    <p class="micro" data-i18n="heroNote">A welcoming place to learn and feel less alone. Not a substitute for professional advice.</p>
+  </div>
+  <div class="art" aria-hidden="true"><div class="orb"></div><div class="blob b1"></div><div class="blob b2"></div><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="art-label label1" data-i18n="artCuriosity">curiosity</div><div class="art-label label2" data-i18n="artYourPace">your pace</div><div class="art-core"><span>∞</span><small data-i18n="artManyWays">many ways<br>to be human</small></div></div>
+</section>
+<section class="intro-strip"><p data-i18n="strip">There isn't just one right way to think, learn, communicate or experience the world. Different doesn't mean wrong.</p></section>
+
+
+<section class="section" id="learn">
+ <div class="section-head"><div><p class="eyebrow" data-i18n="learnEyebrow">Learn and explore</p><h2 data-i18n="learnTitle">Different ways of thinking</h2></div><p data-i18n="learnText">Think of these as starting points, not boxes to fit into. Everyone is different, and no list can tell someone's whole story.</p></div>
+ <div class="topic-grid">
+  <article class="topic-card sage"><div class="topic-icon">✳</div><p class="tag" data-i18n="tagDiff1">01 / DIFFERENT MINDS</p><h3>ADHD</h3><p data-i18n="adhdShort">A different relationship with attention, energy, motivation and getting things done.</p><button class="text-link" data-open="adhd" data-i18n="readMore">Explore ADHD →</button><button class="favorite-toggle" type="button" data-favorite="adhd" aria-pressed="false" data-auth="saveTopic">☆ Save</button></article>
+  <article class="topic-card blue"><div class="topic-icon">◌</div><p class="tag" data-i18n="tagDiff2">02 / DIFFERENT MINDS</p><h3>Autism</h3><p data-i18n="autismShort">Different ways of communicating, sensing the world, enjoying interests and finding comfort in routines.</p><button class="text-link" data-open="autism" data-i18n="readMore">Explore autism →</button><button class="favorite-toggle" type="button" data-favorite="autism" aria-pressed="false" data-auth="saveTopic">☆ Save</button></article>
+  <article class="topic-card peach"><div class="topic-icon">✺</div><p class="tag" data-i18n="tagLearning">03 / LEARNING PROFILE</p><h3 data-i18n="giftedTitle">Giftedness</h3><p data-i18n="giftedShort">Having advanced abilities can bring its own mix of experiences — at school, with emotions and with other people.</p><button class="text-link" data-open="gifted" data-i18n="readMore">Explore giftedness →</button><button class="favorite-toggle" type="button" data-favorite="gifted" aria-pressed="false" data-auth="saveTopic">☆ Save</button></article>
+  <article class="topic-card cream"><div class="topic-icon">∞</div><p class="tag" data-i18n="tagCommunityWord">04 / A COMMUNITY WORD</p><h3>AuDHD</h3><p data-i18n="audhdShort">A word some people use when they are both autistic and have ADHD.</p><button class="text-link" data-open="audhd" data-i18n="readMore">Explore AuDHD →</button><button class="favorite-toggle" type="button" data-favorite="audhd" aria-pressed="false" data-auth="saveTopic">☆ Save</button></article>
+ </div>
+</section>
+
+
 <section class="section community-section" id="community">
  <div class="section-head"><div><p class="eyebrow" data-i18n="communityEyebrow">Find people who understand</p><h2 data-i18n="communityTitle">Chat</h2></div><p data-i18n="communityIntro">A place to connect, exchange experiences and talk with people who share your interests.</p></div>
  <div class="community-banner">
@@ -41,27 +68,7 @@
  <div class="community-safety"><strong data-i18n="communitySafetyTitle">Safety comes first</strong><p data-i18n="communitySafetyText">Before opening conversations, Community needs clear rules, active moderation, reporting and blocking tools, privacy protections and safeguards for younger members. Test results will never be used to assign or restrict someone's room access.</p></div>
 </section>
 
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow" data-i18n="eyebrow">A place to feel understood — and understand others</p>
-    <h1 data-i18n="heroTitle">Different minds.<br><em>And many ways to experience the world.</em></h1>
-    <p class="lead" data-i18n="heroText">Curious about how your mind works? Or trying to understand someone else's? Start here. Explore different ways of thinking, find words for experiences that can be hard to explain, and remember: you don't have to figure everything out at once.</p>
-    <div class="hero-actions"><a class="button primary" href="#learn" data-i18n="exploreBtn">Explore the topics</a><a class="button secondary" href="#tests" data-i18n="testsBtn">Try self-exploration</a></div>
-    <p class="micro" data-i18n="heroNote">A welcoming place to learn and feel less alone. Not a substitute for professional advice.</p>
-  </div>
-  <div class="art" aria-hidden="true"><div class="orb"></div><div class="blob b1"></div><div class="blob b2"></div><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="art-label label1">curiosity</div><div class="art-label label2">your pace</div><div class="art-core"><span>∞</span><small>many ways<br>to be human</small></div></div>
-</section>
-<section class="intro-strip"><p data-i18n="strip">There isn't just one right way to think, learn, communicate or experience the world. Different doesn't mean wrong.</p></section>
 
-<section class="section" id="learn">
- <div class="section-head"><div><p class="eyebrow" data-i18n="learnEyebrow">Learn and explore</p><h2 data-i18n="learnTitle">Different ways of thinking</h2></div><p data-i18n="learnText">Think of these as starting points, not boxes to fit into. Everyone is different, and no list can tell someone's whole story.</p></div>
- <div class="topic-grid">
-  <article class="topic-card sage"><div class="topic-icon">✳</div><p class="tag">01 / DIFFERENT MINDS</p><h3>ADHD</h3><p data-i18n="adhdShort">A different relationship with attention, energy, motivation and getting things done.</p><button class="text-link" data-open="adhd" data-i18n="readMore">Explore ADHD →</button></article>
-  <article class="topic-card blue"><div class="topic-icon">◌</div><p class="tag">02 / DIFFERENT MINDS</p><h3>Autism</h3><p data-i18n="autismShort">Different ways of communicating, sensing the world, enjoying interests and finding comfort in routines.</p><button class="text-link" data-open="autism" data-i18n="readMore">Explore autism →</button></article>
-  <article class="topic-card peach"><div class="topic-icon">✺</div><p class="tag">03 / LEARNING PROFILE</p><h3 data-i18n="giftedTitle">Giftedness</h3><p data-i18n="giftedShort">Having advanced abilities can bring its own mix of experiences — at school, with emotions and with other people.</p><button class="text-link" data-open="gifted" data-i18n="readMore">Explore giftedness →</button></article>
-  <article class="topic-card cream"><div class="topic-icon">∞</div><p class="tag">04 / A COMMUNITY WORD</p><h3>AuDHD</h3><p data-i18n="audhdShort">A word some people use when they are both autistic and have ADHD.</p><button class="text-link" data-open="audhd" data-i18n="readMore">Explore AuDHD →</button></article>
- </div>
-</section>
 
 <section class="section tests-section" id="tests">
  <div class="section-head"><div><p class="eyebrow" data-i18n="testsEyebrow">Pause and reflect</p><h2 data-i18n="testsTitle">Self-exploration</h2></div><p data-i18n="testsIntro">Explore several areas of everyday experience. Your answers can highlight themes worth learning about, but this exercise is not a diagnostic or screening tool.</p></div>
@@ -112,10 +119,10 @@
 <section class="section resources-section" id="resources">
  <div class="section-head"><div><p class="eyebrow" data-i18n="resourcesEyebrow">Go a little deeper</p><h2 data-i18n="resourcesTitle">Reliable starting points</h2></div><p data-i18n="resourcesIntro">These organisations are good places to keep learning. No website can speak for everyone, but reliable information can help us ask better questions and avoid stereotypes.</p></div>
  <div class="resource-list">
-  <a href="https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders" target="_blank" rel="noopener"><span><b>World Health Organization</b><small>Autism overview and public-health information</small></span><strong>↗</strong></a>
-  <a href="https://www.cdc.gov/adhd/" target="_blank" rel="noopener"><span><b>Centers for Disease Control and Prevention</b><small>ADHD information, signs and support</small></span><strong>↗</strong></a>
-  <a href="https://www.nhs.uk/conditions/attention-deficit-hyperactivity-disorder-adhd/" target="_blank" rel="noopener"><span><b>UK National Health Service</b><small>ADHD overview and assessment information</small></span><strong>↗</strong></a>
-  <a href="https://www.autism.org.uk/" target="_blank" rel="noopener"><span><b>National Autistic Society</b><small>Autism information and practical guidance</small></span><strong>↗</strong></a>
+  <a href="https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders" target="_blank" rel="noopener"><span><b>World Health Organization</b><small data-i18n="resourceWho">Autism overview and public-health information</small></span><strong>↗</strong></a>
+  <a href="https://www.cdc.gov/adhd/" target="_blank" rel="noopener"><span><b>Centers for Disease Control and Prevention</b><small data-i18n="resourceCdc">ADHD information, signs and support</small></span><strong>↗</strong></a>
+  <a href="https://www.nhs.uk/conditions/attention-deficit-hyperactivity-disorder-adhd/" target="_blank" rel="noopener"><span><b>UK National Health Service</b><small data-i18n="resourceNhs">ADHD overview and assessment information</small></span><strong>↗</strong></a>
+  <a href="https://www.autism.org.uk/" target="_blank" rel="noopener"><span><b>National Autistic Society</b><small data-i18n="resourceNas">Autism information and practical guidance</small></span><strong>↗</strong></a>
  </div>
 </section>
 
@@ -123,5 +130,43 @@
 </main>
 <footer><span>© 2026 Different Minds</span><span data-i18n="footerNote">Educational information only. Not a diagnosis or a substitute for professional care.</span></footer>
 
-<div class="modal" id="modal" aria-hidden="true"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><p class="eyebrow" id="modalTag">LEARN</p><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close" data-i18n-aria="closeLabel">×</button><p class="eyebrow" id="modalTag">LEARN</p><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
+
+<div class="auth-modal" id="authModal" aria-hidden="true">
+  <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" type="button" id="authClose" aria-label="Close">×</button>
+    <p class="eyebrow" data-auth="welcome">DIFFERENT MINDS ACCOUNT</p>
+    <h2 id="authTitle" data-auth="welcomeTitle">A space that is yours</h2>
+    <div class="auth-tabs" id="authTabs">
+      <button type="button" class="auth-tab active" data-auth-tab="login" data-auth="loginTab">Log in</button>
+      <button type="button" class="auth-tab" data-auth-tab="signup" data-auth="signupTab">Sign up</button>
+    </div>
+    <form id="loginForm" class="auth-form">
+      <label><span data-auth="email">Email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <label><span data-auth="password">Password</span><input type="password" name="password" autocomplete="current-password" required minlength="8"></label>
+      <button class="button primary auth-submit" type="submit" data-auth="loginButton">Log in</button>
+    </form>
+    <form id="signupForm" class="auth-form" hidden>
+      <label><span data-auth="email">Email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <label><span data-auth="password">Password</span><input type="password" name="password" autocomplete="new-password" required minlength="8"></label>
+      <label><span data-auth="username">Username (optional)</span><input type="text" name="username" maxlength="24" minlength="3" autocomplete="nickname" placeholder="Leave blank for a generated username"></label>
+      <label><span data-auth="avatar">Choose an avatar</span><select name="avatar"><option value="✦">✦</option><option value="✧">✧</option><option value="∞">∞</option><option value="☀">☀</option><option value="☁">☁</option><option value="🌿">🌿</option><option value="🌙">🌙</option><option value="⭐">⭐</option></select></label>
+      <p class="auth-small" data-auth="privacyShort">Your email is used for account access. Never use your full name as a username.</p>
+      <button class="button primary auth-submit" type="submit" data-auth="signupButton">Create account</button>
+    </form>
+    <section class="account-panel" id="accountPanel" hidden>
+      <div class="account-profile-head"><span class="account-avatar" id="accountAvatar">✦</span><div><strong id="accountUsername"></strong><small id="accountEmail"></small></div></div>
+      <div class="account-actions-grid">
+        <button type="button" data-account-action="profile" data-auth="myProfile">My profile</button>
+        <button type="button" data-account-action="favorites" data-auth="favorites">Favorites</button>
+        <button type="button" data-account-action="settings" data-auth="settings">Settings</button>
+        <button type="button" data-account-action="logout" data-auth="logout">Log out</button>
+      </div>
+      <div class="account-detail" id="accountDetail" aria-live="polite"></div>
+    </section>
+    <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+    <p class="auth-safety" data-auth="safety">Accounts are for profiles and saved topics. Community conversations are not open yet. Please read the privacy information with a trusted adult before creating an account.</p>
+  </div>
+</div>
+
 </body></html>
