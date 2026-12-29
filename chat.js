@@ -339,23 +339,28 @@
     if (!client || !currentUser || loading || !room) return;
     loading = true;
     setStatus(tr("chatLoading"));
-    const result = await client.from("chat_messages")
-      .select("id,room_id,language,author_name,body,status,created_at,user_id")
-      .eq("room_id", roomId)
-      .eq("language", language)
-      .order("created_at", {ascending:false})
-      .limit(60);
-    loading = false;
-    if (result.error) {
-      const missing = result.error.code === "42P01" || result.error.code === "PGRST205" || result.error.code === "PGRST204";
-      setStatus(missing ? tr("chatNotReady") : tr("chatLoadError"), "error");
-      messagesEl.replaceChildren();
-      return;
+    try {
+      const result = await client.from("chat_messages")
+        .select("id,room_id,language,author_name,body,status,created_at,user_id")
+        .eq("room_id", roomId)
+        .eq("language", language)
+        .order("created_at", {ascending:false})
+        .limit(60);
+      if (result.error) {
+        const missing = result.error.code === "42P01" || result.error.code === "PGRST205" || result.error.code === "PGRST204";
+        setStatus(missing ? tr("chatNotReady") : tr("chatLoadError"), "error");
+        messagesEl.replaceChildren();
+        return;
+      }
+      const rows = (result.data || []).slice().reverse();
+      renderMessages(rows);
+      setStatus("");
+      if (isModerator()) await loadModerationQueue();
+    } catch (error) {
+      setStatus(tr("chatLoadError"), "error");
+    } finally {
+      loading = false;
     }
-    const rows = (result.data || []).slice().reverse();
-    renderMessages(rows);
-    setStatus("");
-    if (isModerator()) await loadModerationQueue();
   }
 
   function isModerator() {
@@ -376,26 +381,31 @@
     if (!body) return;
     if (body.length > 700) return;
     sendButton.disabled = true;
-    const result = await client.from("chat_messages").insert({
-      user_id: currentUser.id,
-      room_id: roomId,
-      language: language,
-      body: body
-    });
-    sendButton.disabled = false;
-    if (result.error) {
-      const message = (result.error.message || "").toLowerCase();
-      if (message.includes("wait a moment")) setStatus(message, "error");
-      else if (message.includes("links are not allowed")) setStatus(message, "error");
-      else if (message.includes("email addresses are not allowed")) setStatus(message, "error");
-      else if (result.error.code === "42P01" || result.error.code === "PGRST205") setStatus(tr("chatNotReady"), "error");
-      else setStatus(tr("messageSendError"), "error");
-      return;
+    try {
+      const result = await client.from("chat_messages").insert({
+        user_id: currentUser.id,
+        room_id: roomId,
+        language: language,
+        body: body
+      });
+      if (result.error) {
+        const message = (result.error.message || "").toLowerCase();
+        if (message.includes("wait a moment")) setStatus(message, "error");
+        else if (message.includes("links are not allowed")) setStatus(message, "error");
+        else if (message.includes("email addresses are not allowed")) setStatus(message, "error");
+        else if (result.error.code === "42P01" || result.error.code === "PGRST205") setStatus(tr("chatNotReady"), "error");
+        else setStatus(tr("messageSendError"), "error");
+        return;
+      }
+      input.value = "";
+      updateCounter();
+      await loadMessages();
+      setStatus(tr("messageSubmitted"), "success");
+    } catch (error) {
+      setStatus(tr("messageSendError"), "error");
+    } finally {
+      sendButton.disabled = !(client && currentUser);
     }
-    input.value = "";
-    updateCounter();
-    setStatus(tr("messageSubmitted"), "success");
-    await loadMessages();
   }
 
   function openReportForm(messageId, holder) {
