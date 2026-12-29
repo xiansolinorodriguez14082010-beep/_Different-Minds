@@ -87,5 +87,41 @@
   </section>
 </main>
 <footer class="chat-footer"><span>© 2026 Different Minds</span><span data-copy="footer">Educational information only. Community chat is not open yet.</span></footer>
+<div class="auth-modal" id="authModal" aria-hidden="true">
+  <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" type="button" id="authClose" aria-label="Close">×</button>
+    <p class="eyebrow" data-auth="welcome">DIFFERENT MINDS ACCOUNT</p>
+    <h2 id="authTitle" data-auth="welcomeTitle">A space that is yours</h2>
+    <div class="auth-tabs" id="authTabs">
+      <button type="button" class="auth-tab active" data-auth-tab="login" data-auth="loginTab">Log in</button>
+      <button type="button" class="auth-tab" data-auth-tab="signup" data-auth="signupTab">Sign up</button>
+    </div>
+    <form id="loginForm" class="auth-form">
+      <label><span data-auth="email">Email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <label><span data-auth="password">Password</span><input type="password" name="password" autocomplete="current-password" required minlength="8"></label>
+      <button class="button primary auth-submit" type="submit" data-auth="loginButton">Log in</button>
+    </form>
+    <form id="signupForm" class="auth-form" hidden>
+      <label><span data-auth="email">Email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <label><span data-auth="password">Password</span><input type="password" name="password" autocomplete="new-password" required minlength="8"></label>
+      <label><span data-auth="username">Username (optional)</span><input type="text" name="username" maxlength="24" minlength="3" autocomplete="nickname" placeholder="Leave blank for a generated username"></label>
+      <label><span data-auth="avatar">Choose an avatar</span><select name="avatar"><option value="✦">✦</option><option value="✧">✧</option><option value="∞">∞</option><option value="☀">☀</option><option value="☁">☁</option><option value="🌿">🌿</option><option value="🌙">🌙</option><option value="⭐">⭐</option></select></label>
+      <p class="auth-small" data-auth="privacyShort">Your email is used for account access. Never use your full name as a username.</p>
+      <button class="button primary auth-submit" type="submit" data-auth="signupButton">Create account</button>
+    </form>
+    <section class="account-panel" id="accountPanel" hidden>
+      <div class="account-profile-head"><span class="account-avatar" id="accountAvatar">✦</span><div><strong id="accountUsername"></strong><small id="accountEmail"></small></div></div>
+      <div class="account-actions-grid">
+        <button type="button" data-account-action="profile" data-auth="myProfile">My profile</button>
+        <button type="button" data-account-action="favorites" data-auth="favorites">Favorites</button>
+        <button type="button" data-account-action="settings" data-auth="settings">Settings</button>
+        <button type="button" data-account-action="logout" data-auth="logout">Log out</button>
+      </div>
+      <div class="account-detail" id="accountDetail" aria-live="polite"></div>
+    </section>
+    <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+    <p class="auth-safety" data-auth="safety">Accounts are for profiles and saved topics. Community conversations are not open yet. Please read the privacy information with a trusted adult before creating an account.</p>
+  </div>
+</div>
 </body>
 </html>
