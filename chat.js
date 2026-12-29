@@ -238,6 +238,7 @@
   let client = null;
   let currentUser = null;
   let loading = false;
+  let moderatorAccess = false;
 
   function tr(key) {
     return (copy[language] && copy[language][key]) || copy.en[key] || key;
@@ -364,7 +365,23 @@
   }
 
   function isModerator() {
-    return !!(currentUser && currentUser.app_metadata && currentUser.app_metadata.dm_role === "moderator");
+    return moderatorAccess;
+  }
+
+  async function checkModeratorAccess() {
+    moderatorAccess = false;
+    if (!client || !currentUser) {
+      setComposerState();
+      return false;
+    }
+    try {
+      const result = await client.rpc("is_dm_chat_moderator");
+      moderatorAccess = !result.error && result.data === true;
+    } catch (error) {
+      moderatorAccess = false;
+    }
+    setComposerState();
+    return moderatorAccess;
   }
 
   function setComposerState() {
@@ -616,17 +633,22 @@
     if (refresh) refresh.addEventListener("click", loadMessages);
     const modRefresh = document.getElementById("refreshModeration");
     if (modRefresh) modRefresh.addEventListener("click", loadModerationQueue);
-    window.addEventListener("dm-auth-changed", function (event) {
+    window.addEventListener("dm-auth-changed", async function (event) {
       currentUser = event.detail ? event.detail.user : null;
       client = window.DMAuth && window.DMAuth.getClient ? window.DMAuth.getClient() : null;
+      moderatorAccess = false;
       setComposerState();
-      if (currentUser && client) loadMessages();
-      else if (messagesEl) messagesEl.replaceChildren();
+      if (currentUser && client) {
+        await checkModeratorAccess();
+        await loadMessages();
+      } else if (messagesEl) {
+        messagesEl.replaceChildren();
+      }
     });
     currentUser = window.DMAuth && window.DMAuth.getUser ? window.DMAuth.getUser() : null;
     client = window.DMAuth && window.DMAuth.getClient ? window.DMAuth.getClient() : null;
     setComposerState();
-    if (currentUser && client) loadMessages();
+    if (currentUser && client) checkModeratorAccess().then(loadMessages);
     if (room && !document.querySelector("[data-language].active") && langSelect) setLanguage(langSelect.value);
   }
 
