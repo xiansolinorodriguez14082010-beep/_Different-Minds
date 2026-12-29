@@ -367,10 +367,14 @@
       const {data}=await client.auth.getSession(); currentUser=data.session?.user||null;
       if(currentUser) await loadProfile();
       client.auth.onAuthStateChange((_event,session)=>{
-        currentUser=session?.user||null;
-        notifyAuthChanged();
-        if(currentUser) { setTimeout(async()=>{await loadProfile();updateHeader();applyChatGate();},0); }
-        else {currentProfile=null;favoriteIds.clear();updateHeader();applyChatGate();}
+        const nextUser=session?.user||null;
+        currentUser=nextUser;
+        setTimeout(()=>{
+          if((currentUser?.id||null)!==(nextUser?.id||null)) return;
+          notifyAuthChanged();
+          if(nextUser) { loadProfile().then(()=>{updateHeader();applyChatGate();}); }
+          else {currentProfile=null;favoriteIds.clear();updateHeader();applyChatGate();}
+        },0);
       });
     }
     updateHeader(); applyChatGate();
