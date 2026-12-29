@@ -190,11 +190,11 @@ begin
     raise exception 'Please wait a moment before sending another message.';
   end if;
 
-  if new.body ~* 'https?://|www\\.' then
+  if new.body ~* 'https?://|www\.' then
     raise exception 'Links are not allowed in community messages.';
   end if;
 
-  if new.body ~* '[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}' then
+  if new.body ~* '[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}' then
     raise exception 'Email addresses are not allowed in community messages.';
   end if;
 
