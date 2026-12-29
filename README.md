@@ -46,3 +46,10 @@ The home page now shows Log in and Sign up in the header and again in the hero s
 
 ## Important before enabling community features
 The visual preview is not permission to open a public community. Because Different Minds may be used by minors, keep real messaging and private groups disabled until an adult-supported safeguarding review is complete and the system has server-enforced moderation, reporting, blocking, age-appropriate access controls, retention/deletion rules and a tested incident response process. Do not rely on client-side controls alone to protect users.
+
+
+## Navigation and mobile access review
+- The Community/Chat section is positioned immediately after the site header, before the hero section, as requested.
+- The separate room page now includes the same account dialog as the homepage, so its Log in and Sign up controls can open the account interface.
+- Header controls are allowed to wrap on narrow screens to reduce horizontal overflow.
+- These are navigation and layout fixes only. Supabase still needs a project URL, public anon/publishable key and schema before registration can work; live chat remains disabled.
