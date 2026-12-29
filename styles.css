@@ -571,3 +571,15 @@ html[dir="rtl"] .modal-panel{direction:rtl;text-align:right}
 /* Avatar Studio */
 .avatar-studio-modal{position:fixed;inset:0;z-index:150;background:rgba(30,48,75,.48);display:none;align-items:center;justify-content:center;padding:16px}.avatar-studio-modal.open{display:flex}.avatar-studio{position:relative;width:min(100%,650px);max-height:92vh;overflow:auto;padding:30px;border:1px solid #c9def5;border-radius:25px;background:linear-gradient(145deg,#f8fcff,#e4f1ff);box-shadow:0 24px 70px #264d7730;color:#29466c}.avatar-studio h2{font:700 30px "Atkinson Hyperlegible";margin:4px 0}.avatar-studio-intro{font-size:13px;color:#6984a6;margin:4px 0 18px}.avatar-studio-close{position:absolute;right:15px;top:10px;border:0;background:transparent;color:#54779f;font-size:28px;cursor:pointer}.avatar-studio-preview{width:150px;height:150px;margin:0 auto 20px;border-radius:50%;overflow:hidden;box-shadow:0 8px 25px #4e83b32a}.avatar-studio-preview svg{width:100%;height:100%;display:block}.avatar-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.avatar-controls label{display:grid;gap:5px;color:#4e6d91;font-size:11px;font-weight:700}.avatar-controls select{width:100%;padding:11px;border:1px solid #c6dbf3;border-radius:11px;background:rgba(255,255,255,.8);color:#35577f;font:12px "DM Sans",sans-serif}.avatar-studio-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.avatar-studio-status{font-size:12px;color:#5279a5}.profile-avatar-editor{display:flex;align-items:center;gap:13px;margin:8px 0 16px}.profile-avatar-editor>span{width:62px;height:62px;display:block;border-radius:50%;overflow:hidden;background:#dceefa}.profile-avatar-editor svg{width:100%;height:100%}.user-avatar-button svg,.account-avatar svg{width:100%;height:100%;display:block;border-radius:50%}.account-avatar{overflow:hidden}
 @media(max-width:560px){.avatar-studio{padding:25px 19px}.avatar-controls{grid-template-columns:1fr 1fr}.avatar-studio-actions{flex-wrap:wrap}.profile-avatar-editor{align-items:flex-start;flex-direction:column}}
+
+
+/* Mobile overflow protection for the home and room headers */
+@media (max-width: 700px) {
+  .header { gap: 8px; }
+  .header-actions { min-width: 0; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
+  .header .brand { min-width: 0; }
+  .header .brand > span:last-child { font-size: clamp(12px, 3.2vw, 15px); }
+  .header .lang-select { max-width: 92px; }
+  .header .auth-header { max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
+  .chat-header-actions { max-width: 100%; flex-wrap: wrap; }
+}
