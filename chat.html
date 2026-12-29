@@ -72,18 +72,43 @@
       <p class="channel-notice" id="channelNotice" aria-live="polite">English · This language space is planned and is not open yet.</p>
     </div>
 
-    <div class="aqua-chat-preview" id="emptyRoom">
-      <div class="aqua-preview-note"><span>💧</span><div><strong>Conversation preview</strong><small>Illustrative messages · not a live community</small></div><span class="preview-pill">DESIGN PREVIEW</span></div>
-      <div class="sample-message"><div class="sample-avatar sample-avatar-one">✦</div><div class="sample-body"><div class="sample-meta"><strong>RiverMind</strong><time>Example · 17:24</time></div><div class="sample-bubble">Hi everyone! What helps you feel comfortable when meeting new people? 💙</div></div></div>
-      <div class="sample-message"><div class="sample-avatar sample-avatar-two">☁</div><div class="sample-body"><div class="sample-meta"><strong>BlueOrbit</strong><time>Example · 17:26</time></div><div class="sample-bubble sample-bubble-soft">For me, knowing what to expect makes a difference. I like when people are clear and kind.</div></div></div>
-      <div class="sample-message sample-own"><div class="sample-body"><div class="sample-meta"><strong>Your preview</strong><time>Example · 17:29</time></div><div class="sample-bubble">That makes sense. Different things work for different people. 🌊</div></div><div class="sample-avatar sample-avatar-own">∞</div></div>
-      <div class="preview-composer"><span class="composer-plus">＋</span><span>Messaging will be available after safety testing and moderation setup.</span><button type="button" disabled aria-label="Sending disabled">➤</button></div>
-      <p class="preview-caption">Sample names and messages are fictional interface examples, not real members or testimonials.</p>
-    </div>
+    <section class="live-chat-panel" aria-labelledby="messagesHeading">
+      <div class="live-chat-heading">
+        <div>
+          <p class="eyebrow" data-copy="messageAreaEyebrow">ROOM CONVERSATION</p>
+          <h3 id="messagesHeading" data-copy="messagesHeading">Messages</h3>
+          <p class="live-chat-intro" data-copy="messagesIntro">Messages are checked by a moderator before everyone can see them.</p>
+        </div>
+        <button type="button" class="chat-refresh-button" id="refreshMessages" data-copy="refreshMessages">Refresh</button>
+      </div>
+      <p class="chat-status" id="chatStatus" role="status" aria-live="polite"></p>
+      <div class="chat-messages" id="chatMessages" aria-live="polite" aria-relevant="additions"></div>
+      <form class="chat-composer-form" id="chatComposer">
+        <label for="chatMessageInput" data-copy="writeMessage">Write a message</label>
+        <textarea id="chatMessageInput" name="message" rows="3" maxlength="700" required data-copy-placeholder="messagePlaceholder" placeholder="Keep it kind. Do not share personal details or links."></textarea>
+        <div class="chat-compose-footer">
+          <p data-copy="messageRules">Up to 700 characters. No links, email addresses, private details or insults. New messages wait for review.</p>
+          <span id="messageCounter" class="message-counter">0/700</span>
+          <button type="submit" class="button primary" id="sendMessageButton" data-copy="sendForReview">Send for review</button>
+        </div>
+      </form>
+      <section class="chat-moderation-panel" id="moderatorPanel" hidden>
+        <div class="moderation-heading">
+          <div>
+            <p class="eyebrow" data-copy="moderationEyebrow">TRUSTED MODERATORS</p>
+            <h3 data-copy="moderationTitle">Review queue</h3>
+          </div>
+          <button type="button" class="chat-refresh-button" id="refreshModeration" data-copy="refreshMessages">Refresh</button>
+        </div>
+        <div id="moderationQueue" class="moderation-queue"></div>
+        <h4 data-copy="reportsTitle">Reported messages</h4>
+        <div id="moderationReports" class="moderation-queue"></div>
+      </section>
+    </section>
 
     <div class="chat-safety-strip">
       <span class="safety-symbol">♡</span>
-      <p><strong data-copy="safetyTitle">Your safety comes first.</strong> <span data-copy="safetyText">This is a visual prototype. There are no accounts, messages, uploads or private conversations. Please don't share personal information here.</span></p>
+      <p><strong data-copy="safetyTitle">Your safety comes first.</strong> <span data-copy="safetyText">Posts are visible only after moderation. There are no private messages or file uploads. Do not share personal information.</span></p>
     </div>
   </section>
 </main>
