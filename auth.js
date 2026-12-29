@@ -137,14 +137,34 @@
     document.body.classList.toggle('is-authenticated',!!currentUser);
   }
   async function loadProfile() {
-    if(!client || !currentUser) return;
-    const {data,error}=await client.from('profiles').select('id,username,avatar,preferred_language').eq('id',currentUser.id).maybeSingle();
-    if(error || !data) { setStatus(t('databaseMissing'),true); return; }
-    currentProfile=data;
-    const {data:favs}=await client.from('favorites').select('topic_id').eq('user_id',currentUser.id);
-    favoriteIds=new Set((favs||[]).map(row=>row.topic_id));
-    updateHeader();
-    $$('.favorite-toggle').forEach(updateFavoriteButton);
+    if(!client || !currentUser) return false;
+    try {
+      const {data,error}=await client.from('profiles').select('id,username,avatar,preferred_language').eq('id',currentUser.id).maybeSingle();
+      if(error || !data) {
+        currentProfile=null;
+        favoriteIds.clear();
+        updateHeader();
+        setStatus(t('databaseMissing'),true);
+        return false;
+      }
+      currentProfile=data;
+      const {data:favs,error:favoritesError}=await client.from('favorites').select('topic_id').eq('user_id',currentUser.id);
+      if(favoritesError) {
+        favoriteIds.clear();
+        setStatus(t('genericError'),true);
+      } else {
+        favoriteIds=new Set((favs||[]).map(row=>row.topic_id));
+      }
+      updateHeader();
+      $('.favorite-toggle').forEach(updateFavoriteButton);
+      return true;
+    } catch(error) {
+      currentProfile=null;
+      favoriteIds.clear();
+      updateHeader();
+      setStatus(t('genericError'),true);
+      return false;
+    }
   }
   function updateFavoriteButton(button) {
     const id=button.dataset.favorite;
@@ -251,21 +271,45 @@
     if(!client) { setStatus(t('configMissing'),true); return; }
     const form=new FormData(event.currentTarget); const email=String(form.get('email')||'').trim(); const password=String(form.get('password')||''); const username=String(form.get('username')||'').trim(); const avatar=String(form.get('avatar')||'✦');
     if(username && !/^[A-Za-z0-9_]{3,24}$/.test(username)) { setStatus(t('invalidUsername'),true); return; }
-    const button=$('#signupForm button[type="submit"]'); button.disabled=true;
-    const {data,error}=await client.auth.signUp({email,password,options:{data:{username:username||null,avatar},emailRedirectTo:window.location.origin+window.location.pathname}});
-    button.disabled=false;
-    if(error) { setStatus(error.message || t('signupError'),true); return; }
-    if(data.session) { currentUser=data.user; await loadProfile(); updateHeader(); showAccountPanel('profile'); setStatus(t('loginSuccess')); }
-    else setStatus(t('signupSuccess'));
+    const button=$('#signupForm button[type="submit"]');
+    if(button) button.disabled=true;
+    try {
+      const {data,error}=await client.auth.signUp({email,password,options:{data:{username:username||null,avatar},emailRedirectTo:window.location.origin+window.location.pathname}});
+      if(error) { setStatus(error.message || t('signupError'),true); return; }
+      if(data.session && data.user) {
+        currentUser=data.user;
+        const profileLoaded=await loadProfile();
+        updateHeader();
+        showAccountPanel('profile');
+        setStatus(profileLoaded?t('loginSuccess'):t('databaseMissing'),!profileLoaded);
+      } else {
+        setStatus(t('signupSuccess'));
+      }
+    } catch(error) {
+      setStatus(t('genericError'),true);
+    } finally {
+      if(button) button.disabled=false;
+    }
   }
   async function signIn(event) {
     event.preventDefault();
     if(!client) { setStatus(t('configMissing'),true); return; }
-    const form=new FormData(event.currentTarget); const button=$('#loginForm button[type="submit"]'); button.disabled=true;
-    const {data,error}=await client.auth.signInWithPassword({email:String(form.get('email')||'').trim(),password:String(form.get('password')||'')});
-    button.disabled=false;
-    if(error) { setStatus(t('loginError'),true); return; }
-    currentUser=data.user; await loadProfile(); updateHeader(); showAccountPanel('profile'); setStatus(t('loginSuccess'));
+    const form=new FormData(event.currentTarget);
+    const button=$('#loginForm button[type="submit"]');
+    if(button) button.disabled=true;
+    try {
+      const {data,error}=await client.auth.signInWithPassword({email:String(form.get('email')||'').trim(),password:String(form.get('password')||'')});
+      if(error) { setStatus(t('loginError'),true); return; }
+      currentUser=data.user;
+      const profileLoaded=await loadProfile();
+      updateHeader();
+      showAccountPanel('profile');
+      setStatus(profileLoaded?t('loginSuccess'):t('databaseMissing'),!profileLoaded);
+    } catch(error) {
+      setStatus(t('genericError'),true);
+    } finally {
+      if(button) button.disabled=false;
+    }
   }
   async function signOut() {
     if(!client) return;
