@@ -9,9 +9,10 @@ The interface includes English, Spanish, French, Hindi and Arabic. The language 
 Translations are carefully drafted but should still be reviewed by fluent native speakers before public launch, especially Hindi and Arabic terminology for neurodevelopmental conditions. Some resource organisations' proper names remain in their official form; their descriptions are translated.
 
 ## Community status
-The chat rooms remain visual previews only. No live chat, accounts, registration, messaging, uploads, database or moderation backend is included. Language spaces are planned; selecting one does not open a real chat.
 
-Before opening any real group chat, implement and test privacy protections, age-appropriate safeguards, reporting, blocking, moderation, clear community rules, data retention/deletion controls and an incident response process. Avoid direct messaging between adults and minors in the initial design.
+The room pages now support a **moderated posting pilot** backed by Supabase. Signed-in members can submit short text posts to one of five rooms and one of five language spaces. New posts are private to the author until a trusted adult moderator approves them. Members can report approved posts. There are no direct messages, private groups, file uploads, links or public member profiles. A refresh button loads new posts; live push notifications are not configured.
+
+The database enforces pending approval, author identity, row-level access rules and a basic posting limit. Keep the pilot limited to people who have been told how moderation works. Do not open it to the public until a trusted adult has agreed to provide active moderation and a full safeguarding/privacy review is complete.
 
 ## Self-exploration
 The 14-question reflection is original educational content, not a validated screening or diagnostic tool. It cannot identify, confirm or rule out ADHD, autism, AuDHD or giftedness. Its suggestions are optional learning topics, not clinical conclusions or access restrictions. Answers remain in the current browser page and are not sent or saved by the site.
@@ -26,10 +27,10 @@ Keep `index.html`, `styles.css`, `script.js`, `chat.html` and `chat.js` together
 ## Accounts and profiles — implementation update
 The header now includes **Log in** and **Sign up** on the right. After sign-in, these are replaced by an avatar menu with My Profile, Favorites, Settings and Log out. Registration uses email and password; username is optional and a generated non-identifying username is assigned when it is left blank. Users can select a preset avatar, edit their username/avatar, choose a preferred language and save topic cards to Favorites.
 
-The room pages require an authenticated account to view their preview. This is only an access gate: **the rooms are still not live** and there are no messages, direct messages, uploads or private groups. The homepage's learning content and self-exploration remain public.
+The room pages require an authenticated account. Follow `SUPABASE_SETUP.md` and run the complete `supabase-schema.sql` file to create the account, moderated-message and reporting tables. The homepage's learning content and self-exploration remain public.
 
-### Supabase is not configured by default
-The account interface is prepared, but real registration will not work until a Supabase project is configured. Follow `SUPABASE_SETUP.md`, run `supabase-schema.sql`, and add only the public publishable/anon key and project URL to `supabase-config.js`. Never place a service-role or secret key in browser code. Row Level Security policies are included for profiles and favorites.
+### Supabase configuration
+The browser uses only the Supabase project URL and public publishable/anon key in `supabase-config.js`. Never place a service-role or secret key in browser code. Row Level Security limits profile/favorite access and keeps unapproved chat posts private to their author.
 
 This project is intended for use by minors as well as adults. Do not enable public registration until a trusted adult has helped review privacy, consent, data retention/deletion and safeguarding requirements. Account deletion needs a secure server-side process and is not included in this client-only update. No live community should open until active moderation, reporting, blocking and child-safety protections are implemented and tested.
 
@@ -38,9 +39,9 @@ This project is intended for use by minors as well as adults. Do not enable publ
 The home page now shows Log in and Sign up in the header and again in the hero section, so the entry points are easy to find on desktop and mobile. The login/register modal is included. Real authentication remains inactive until the Supabase project URL, public anon/publishable key, and SQL schema are configured as described in SUPABASE_SETUP.md.
 
 ## Aqua Mist community and Avatar Studio update
-- The separate room page now uses an Aqua Mist visual theme: layered pale blues, glass-like panels and subtle water-drop highlights, with a Discord-inspired sidebar layout.
-- The room conversation area contains clearly labelled fictional sample messages so the layout can be reviewed. It is **not a live chat**; the composer is disabled and no sample names represent real members.
-- Private groups remain a planned feature, not an active invitation or messaging system. No messages, presence indicators, uploads, direct messages or group membership are stored.
+- The separate room page uses an Aqua Mist visual theme: layered pale blues, glass-like panels and subtle water-drop highlights, with a Discord-inspired sidebar layout.
+- The conversation area now uses Supabase-backed, text-only room posts. All submissions stay pending until a trusted adult moderator approves them. Reporting and a moderation queue are included.
+- Private groups, direct messages, file uploads, presence indicators and instant push updates are not included. The message list can be refreshed manually.
 - Signed-in users can open **Create / edit avatar** from My profile. The editor offers skin tone, hair colour/style, clothing, background and small accessories, plus a random option. The saved avatar descriptor is stored in the existing `profiles.avatar` text column; no photo upload is needed.
 - Existing emoji avatars remain supported. A custom avatar is shown in the account menu and profile.
 
